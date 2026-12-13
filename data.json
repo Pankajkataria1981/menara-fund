@@ -692,6 +692,13 @@
       "cost": null,
       "priority": "High",
       "status": "planned"
+    },
+    {
+      "id": "pmxm1ipva97f",
+      "item": "Shopping Trolley",
+      "cost": 10000,
+      "priority": "Medium",
+      "status": "planned"
     }
   ]
 }
