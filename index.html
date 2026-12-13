@@ -296,11 +296,19 @@ window.delTx=id=>{if(confirm('Delete this entry?')){D.transactions=D.transaction
 window.delP=id=>{if(confirm('Delete item?')){D.planned=D.planned.filter(t=>t.id!==id);changed()}};
 window.togP=id=>{const p=D.planned.find(x=>x.id===id);p.status=p.status==='bought'?'planned':'bought';changed()};
 $('#dlBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='data.json';a.click()};
-$('#pushBtn').onclick=async()=>{const c={repo:$('#repo').value.trim(),branch:$('#branch').value.trim()||'main',tok:$('#tok').value.trim()};if(!c.repo||!c.tok)return toast('Enter repository and token first');
+$('#pushBtn').onclick=async()=>{const c={repo:$('#repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),branch:$('#branch').value.trim()||'main',tok:$('#tok').value.trim()};
+ if(!c.repo||!c.tok)return toast('Enter repository and token first');
  const u=`https://api.github.com/repos/${c.repo}/contents/data.json`,h={Authorization:'Bearer '+c.tok,Accept:'application/vnd.github+json'};
- try{const g=await fetch(u+'?ref='+c.branch,{headers:h});if(!g.ok)throw new Error('Cannot read repo ('+g.status+'). Check repo/token.');const sha=(await g.json()).sha;
+ const why=async r=>{let m='';try{m=(await r.json()).message||''}catch(e){}return `${r.status}${m?' – '+m:''}`};
+ try{for(let n=0;n<2;n++){
+  const g=await fetch(u+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:h,cache:'no-store'});
+  if(!g.ok)throw new Error('Cannot read data.json: '+await why(g)+(g.status===404?' (check repo name "owner/repo", branch, and token access to this repo)':g.status===401?' (token is wrong, expired or revoked)':''));
+  const sha=(await g.json()).sha;
   const p=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'Update fund data '+new Date().toISOString().slice(0,16),content:btoa(unescape(encodeURIComponent(JSON.stringify(D,null,2)))),sha,branch:c.branch})});
-  if(!p.ok)throw new Error('Save failed ('+p.status+'). Token needs Contents: write.');localStorage.setItem(cfgKey,JSON.stringify(c));pending=false;init();toast('✅ Saved! Site updates in ~1 minute.')}catch(e){toast(e.message)}};
+  if(p.ok){localStorage.setItem(cfgKey,JSON.stringify(c));pending=false;init();return toast('✅ Saved! Site updates in ~1 minute.')}
+  if(n===0&&(p.status===409||p.status===422))continue;
+  throw new Error('Save failed: '+await why(p)+(p.status===403||p.status===404?' (token needs Contents: Read and write on this repo)':''))}}
+ catch(e){toast(e.message)}};
 load();
 </script>
 </body>
