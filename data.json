@@ -2,12 +2,7 @@
   "settings": {
     "towerName": "Menara Tower",
     "note": "Tower fund - income, expenses and pending contributions",
-    "defaultRate": 200,
-    "admin": {
-      "id": "pankajkatariaaarav@gmail.com",
-      "salt": "9d9233062e2d3f9a519c8391",
-      "hash": "65160bc5d34dde86bfc683876cf438e7450a8ea7e349e80bd8c8561362c583b5"
-    }
+    "defaultRate": 200
   },
   "months": [
     {
@@ -501,6 +496,18 @@
       "category": "Monthly Contribution",
       "desc": "December 2026 contribution",
       "by": "Pankaj"
+    },
+    {
+      "id": "tmxm0kf43tfz",
+      "date": "2026-12-13",
+      "type": "income",
+      "amount": 200,
+      "category": "Monthly Contribution",
+      "desc": "December 2026 contribution",
+      "by": "Pankaj",
+      "flat": "104",
+      "party": "Pankaj",
+      "month": "2026-12"
     }
   ],
   "planned": [
