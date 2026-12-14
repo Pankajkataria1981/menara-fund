@@ -676,6 +676,18 @@
       "flat": "901",
       "party": "",
       "month": "2026-12"
+    },
+    {
+      "id": "tmxmrarjbvmn",
+      "date": "2026-12-14",
+      "type": "income",
+      "amount": 400,
+      "category": "Monthly Contribution",
+      "desc": "November 2026 contribution",
+      "by": "Pankaj",
+      "flat": "604",
+      "party": "",
+      "month": "2026-11"
     }
   ],
   "planned": [
