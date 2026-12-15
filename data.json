@@ -724,6 +724,30 @@
       "flat": "202",
       "party": "Nitin",
       "month": "2026-12"
+    },
+    {
+      "id": "tmxo59ssmfvx",
+      "date": "2026-12-14",
+      "type": "income",
+      "amount": 200,
+      "category": "Monthly Contribution",
+      "desc": "December 2026 contribution",
+      "by": "Pankaj",
+      "flat": "801",
+      "party": "",
+      "month": "2026-12"
+    },
+    {
+      "id": "tmxo5a7b2mr9",
+      "date": "2026-12-14",
+      "type": "income",
+      "amount": 200,
+      "category": "Monthly Contribution",
+      "desc": "December 2026 contribution",
+      "by": "Pankaj",
+      "flat": "903",
+      "party": "",
+      "month": "2026-12"
     }
   ],
   "planned": [
