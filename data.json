@@ -796,6 +796,18 @@
       "flat": "303",
       "party": "",
       "month": "2026-12"
+    },
+    {
+      "id": "tmxo621zitey",
+      "date": "2026-12-15",
+      "type": "income",
+      "amount": 400,
+      "category": "Monthly Contribution",
+      "desc": "November 2026 contribution",
+      "by": "Pankaj",
+      "flat": "303",
+      "party": "",
+      "month": "2026-11"
     }
   ],
   "planned": [
