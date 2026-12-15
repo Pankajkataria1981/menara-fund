@@ -786,7 +786,7 @@
       "month": "2026-12"
     },
     {
-      "id": "tmxo61t4uea2",
+      "id": "tmxoai814450",
       "date": "2026-12-15",
       "type": "income",
       "amount": 200,
@@ -798,16 +798,16 @@
       "month": "2026-12"
     },
     {
-      "id": "tmxo621zitey",
+      "id": "tmxoaj5kp538",
       "date": "2026-12-15",
       "type": "income",
-      "amount": 400,
+      "amount": 200,
       "category": "Monthly Contribution",
-      "desc": "November 2026 contribution",
+      "desc": "December 2026 contribution",
       "by": "Pankaj",
-      "flat": "303",
+      "flat": "404",
       "party": "",
-      "month": "2026-11"
+      "month": "2026-12"
     }
   ],
   "planned": [
