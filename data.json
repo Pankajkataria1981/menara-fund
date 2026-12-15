@@ -772,6 +772,18 @@
       "flat": "803",
       "party": "",
       "month": "2026-11"
+    },
+    {
+      "id": "tmxo5btla9rz",
+      "date": "2026-12-14",
+      "type": "income",
+      "amount": 200,
+      "category": "Monthly Contribution",
+      "desc": "December 2026 contribution",
+      "by": "Pankaj",
+      "flat": "803",
+      "party": "",
+      "month": "2026-12"
     }
   ],
   "planned": [
