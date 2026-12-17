@@ -3,11 +3,22 @@
     "towerName": "Menara Tower",
     "note": "Tower fund - income, expenses and pending contributions",
     "defaultRate": 200,
-    "admin": {
-      "id": "pankajkatariaaarav@gmail.com",
-      "salt": "036105e836051fb7e4e39bfb",
-      "hash": "c00fd963add90919ee7c61149d1ec9e841af8c90fb524ce5fbd194eff51f9286"
-    }
+    "admins": [
+      {
+        "id": "pankajkatariaaarav@gmail.com",
+        "name": "pankajkatariaaarav@gmail.com",
+        "role": "owner",
+        "salt": "036105e836051fb7e4e39bfb",
+        "hash": "c00fd963add90919ee7c61149d1ec9e841af8c90fb524ce5fbd194eff51f9286",
+        "vault": {
+          "salt": "d1bf64dcff5e919d6a32cf3aa5c53c4d",
+          "iv": "412431cef1c87537411302e0",
+          "data": "ec136cecd624a5dffedf3469c468cd9a2d03a211081c3abfacc302f66c84419888632a6d6c77913d3f106ba69835a0134b9a35711bd514f32e70f9911a88109d4b46f495e871a96a8ffefca5834c9ebd5568434df4d9e87ddf5dbc05d4a5f85c3eadd5ad08203739c92517b31b"
+        }
+      }
+    ],
+    "repo": "pankajkataria1981/menara-fund",
+    "branch": "main"
   },
   "months": [
     {
@@ -867,16 +878,20 @@
     {
       "id": "p1",
       "item": "Old CCTV monitor repair",
-      "cost": null,
+      "cost": 4000,
       "priority": "High",
-      "status": "planned"
+      "status": "planned",
+      "editedBy": "pankajkatariaaarav@gmail.com",
+      "editedAt": "2026-12-17T07:47:43.985Z"
     },
     {
       "id": "p2",
       "item": "UPS repair",
-      "cost": null,
+      "cost": 2200,
       "priority": "High",
-      "status": "planned"
+      "status": "planned",
+      "editedBy": "pankajkatariaaarav@gmail.com",
+      "editedAt": "2026-12-17T07:47:52.009Z"
     },
     {
       "id": "pmxm1ipva97f",
@@ -884,6 +899,26 @@
       "cost": 10000,
       "priority": "Medium",
       "status": "planned"
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-17T07:47:43.985Z",
+      "user": "pankajkatariaaarav@gmail.com",
+      "action": "Edited planned item",
+      "text": "Old CCTV monitor repair: cost TBC→4000, priority High→High, status planned→planned"
+    },
+    {
+      "at": "2026-12-17T07:47:52.009Z",
+      "user": "pankajkatariaaarav@gmail.com",
+      "action": "Edited planned item",
+      "text": "UPS repair: cost TBC→2200, priority High→High, status planned→planned"
+    },
+    {
+      "at": "2026-12-17T07:51:28.986Z",
+      "user": "pankajkatariaaarav@gmail.com",
+      "action": "Connected GitHub",
+      "text": "Token locked for pankajkatariaaarav@gmail.com"
     }
   ]
 }
