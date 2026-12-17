@@ -6,66 +6,97 @@
 <title>Tower Fund</title>
 <script src="chart.umd.js"></script>
 <style>
-:root{--bg:#0f1226;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.12);--tx:#f2f4ff;--mu:#a6abd0;--g:#22d3a0;--r:#ff5d7a;--y:#ffc857;--b:#5b8cff;--p:#a56bff}
+:root{--bg:#0b0e22;--card:rgba(255,255,255,.065);--bd:rgba(255,255,255,.12);--tx:#f2f4ff;--mu:#a6abd0;--g:#22d3a0;--r:#ff5d7a;--y:#ffc857;--b:#5b8cff;--p:#a56bff;--k:#ff5d9e}
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(circle at 10% 0,#2a2f7a 0,transparent 40%),radial-gradient(circle at 90% 10%,#6b2a8a 0,transparent 35%),var(--bg);background-attachment:fixed;padding-bottom:50px}
-header{padding:22px 16px 8px;max-width:1150px;margin:auto}
-h1{font-size:clamp(24px,5vw,36px);background:linear-gradient(90deg,#5b8cff,#a56bff,#ff5d9e);-webkit-background-clip:text;color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;background:var(--bg);padding-bottom:60px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 16s ease-in-out infinite alternate}
+body:before{width:520px;height:520px;background:#3b3fbd;top:-120px;left:-120px}
+body:after{width:480px;height:480px;background:#8a2a9c;top:10%;right:-140px;animation-delay:-6s}
+@keyframes float{to{transform:translate(60px,80px) scale(1.15)}}
+header{padding:22px 16px 6px;max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--b),var(--p),var(--k));box-shadow:0 8px 30px #5b8cff55}
+h1{font-size:clamp(22px,5vw,34px);line-height:1.1;background:linear-gradient(90deg,#8fb0ff,#c9a2ff,#ff8fc0);-webkit-background-clip:text;color:transparent}
 .sub{color:var(--mu);font-size:13px;margin-top:4px}
-.hero{max-width:1150px;margin:10px auto 0;padding:0 16px;display:none;position:relative}.hero.on{display:block}
-.hero img{width:100%;height:clamp(160px,32vw,320px);object-fit:cover;object-position:center 40%;border-radius:20px;border:1px solid var(--bd);display:block}
-nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:1150px;margin:auto;backdrop-filter:blur(12px)}
-nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 16px;border-radius:99px;cursor:pointer;font-size:14px}
-nav button.on{background:linear-gradient(90deg,var(--b),var(--p));border-color:transparent;font-weight:600}
-main{max-width:1150px;margin:auto;padding:8px 16px}
+.hero{max-width:1180px;margin:12px auto 0;padding:0 16px;display:none;position:relative}.hero.on{display:block}
+.hero img{width:100%;height:clamp(170px,32vw,330px);object-fit:cover;object-position:center 40%;border-radius:22px;border:1px solid var(--bd);display:block;box-shadow:0 14px 50px #0008}
+.hero:after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:50%;border-radius:0 0 22px 22px;background:linear-gradient(transparent,#0b0e22dd);pointer-events:none}
+.hero .cap{position:absolute;left:34px;bottom:16px;z-index:2;font-weight:700;font-size:clamp(15px,3vw,22px);text-shadow:0 2px 10px #000}
+nav{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:1180px;margin:auto;backdrop-filter:blur(14px);scrollbar-width:none}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 16px;border-radius:99px;cursor:pointer;font-size:14px;transition:.2s}
+nav button:hover{transform:translateY(-2px)}
+nav button.on{background:linear-gradient(90deg,var(--b),var(--p));border-color:transparent;font-weight:600;box-shadow:0 6px 20px #5b8cff55}
+main{max-width:1180px;margin:auto;padding:8px 16px}
 section{display:none}section.on{display:block;animation:f .4s}
-@keyframes f{from{opacity:0;transform:translateY(8px)}}
-.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));margin-top:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;backdrop-filter:blur(8px)}
-.card h3{font-size:15px;margin-bottom:10px;color:#dfe3ff}
-.kpi .l{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}.kpi .v{font-size:clamp(20px,4.5vw,28px);font-weight:700;margin-top:6px}.kpi .s{font-size:11px;color:var(--mu);margin-top:3px}
-.kpi.a{border-top:3px solid var(--g)}.kpi.b{border-top:3px solid var(--r)}.kpi.c{border-top:3px solid var(--b)}.kpi.d{border-top:3px solid var(--y)}.kpi.e{border-top:3px solid var(--p)}
+@keyframes f{from{opacity:0;transform:translateY(10px)}}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));margin-top:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;backdrop-filter:blur(10px);transition:.25s}
+.grid>.card:hover{border-color:#ffffff30;transform:translateY(-2px)}
+.card h3{font-size:15px;margin-bottom:10px;color:#e4e7ff}
+.kpi{position:relative;overflow:hidden}
+.kpi .ic{position:absolute;right:12px;top:10px;font-size:26px;opacity:.9}
+.kpi .l{font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}.kpi .v{font-size:clamp(21px,4.6vw,29px);font-weight:800;margin-top:6px}.kpi .s{font-size:11px;color:var(--mu);margin-top:3px}
+.kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:3px}
+.kpi.a:before{background:var(--g)}.kpi.b:before{background:var(--r)}.kpi.c:before{background:var(--b)}.kpi.d:before{background:var(--y)}.kpi.e:before{background:var(--p)}
 .pos{color:var(--g)}.neg{color:var(--r)}.warn{color:var(--y)}
+.banner{background:linear-gradient(120deg,#5b8cff33,#a56bff33,#ff5d9e33);border:1px solid var(--bd);border-radius:22px;padding:18px;margin-bottom:14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.banner .big{font-size:clamp(28px,7vw,44px);font-weight:800}
+.banner .bar{flex:1 1 220px;height:14px}
+.ring{width:74px;height:74px;flex:none}.ring text{fill:#fff;font-size:20px;font-weight:700}
 canvas{max-height:260px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th{text-align:left;color:var(--mu);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}
 td{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}.sc{overflow-x:auto}
+tbody tr:hover{background:rgba(255,255,255,.04)}
+tr.fr th{padding:3px 4px;border-bottom:1px solid var(--bd)}
+tr.fr input,tr.fr select{padding:5px 7px;font-size:12px;border-radius:8px;min-width:74px;width:100%}
+th[data-s]{cursor:pointer;user-select:none}th[data-s]:hover{color:#fff}
 .badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600}
 .badge.income{background:#22d3a02a;color:var(--g)}.badge.expense{background:#ff5d7a2a;color:var(--r)}.badge.opening{background:#5b8cff2a;color:var(--b)}
 .badge.High{background:#ff5d7a2a;color:var(--r)}.badge.Medium{background:#ffc8572a;color:var(--y)}.badge.Low{background:#22d3a02a;color:var(--g)}
+small.t{display:block;font-size:11px;color:var(--mu)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{padding:5px 10px;border-radius:99px;font-size:12.5px;font-weight:600;border:1px solid var(--bd)}
 .chip.ok{background:#22d3a01f;color:var(--g);border-color:#22d3a066}.chip.no{background:#ff5d7a1f;color:var(--r);border-color:#ff5d7a66}.chip.pt{background:#ffc8571f;color:var(--y);border-color:#ffc85766}
-.mc h3{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.mc h3{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.mc .hd{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .rate{font-size:12px;background:#5b8cff2a;color:var(--b);padding:3px 10px;border-radius:99px}
-.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--b));border-radius:9px}
-.row{display:flex;justify-content:space-between;font-size:13px;margin:3px 0}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--b),var(--p));border-radius:9px;transition:width 1s}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:3px 0}
 .lb{font-size:12px;color:var(--mu);margin:12px 0 6px}
-.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .pills button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:99px;cursor:pointer;font-size:13px}.pills button.on{background:var(--b);border-color:var(--b);font-weight:600}
-.flats{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
-.flat{border-radius:14px;padding:10px 6px;cursor:pointer;border:1px solid var(--bd);text-align:center;transition:.2s}.flat:hover{transform:translateY(-3px)}
-.flat b{font-size:17px;display:block}.flat small{font-size:11px;color:var(--mu);display:block;min-height:14px}.flat .m{font-size:11.5px;margin-top:4px;font-weight:600}
-.s-ok{background:#22d3a01f;border-color:#22d3a066}.s-part{background:#ffc8571f;border-color:#ffc85766}.s-no{background:#ff5d7a1f;border-color:#ff5d7a66}.s-na{opacity:.5}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.fbar input,.fbar select{width:auto;flex:1 1 150px;max-width:260px}
+.flats{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.flat{border-radius:16px;padding:10px 6px;cursor:pointer;border:1px solid var(--bd);text-align:center;transition:.2s}.flat:hover{transform:translateY(-4px) scale(1.03)}
+.flat b{font-size:18px;display:block}.flat small{font-size:11px;color:var(--mu);display:block;min-height:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flat .m{font-size:11.5px;margin-top:4px;font-weight:700}
+.s-ok{background:linear-gradient(160deg,#22d3a02e,#22d3a010);border-color:#22d3a066}.s-part{background:linear-gradient(160deg,#ffc8572e,#ffc85710);border-color:#ffc85766}.s-no{background:linear-gradient(160deg,#ff5d7a2e,#ff5d7a10);border-color:#ff5d7a66}.s-na{opacity:.5}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
 input,select,button.act,textarea{font:inherit;color:var(--tx);background:rgba(255,255,255,.08);border:1px solid var(--bd);border-radius:10px;padding:10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #5b8cff88}
 select option{color:#000}label{font-size:12px;color:var(--mu);display:block;margin:8px 0 3px}
-button.act{cursor:pointer;background:linear-gradient(90deg,var(--b),var(--p));border:0;font-weight:600;margin-top:12px}button.act.sec{background:rgba(255,255,255,.1);border:1px solid var(--bd)}
+button.act{cursor:pointer;background:linear-gradient(90deg,var(--b),var(--p));border:0;font-weight:600;margin-top:12px;transition:.2s}button.act:hover{filter:brightness(1.12)}button.act.sec{background:rgba(255,255,255,.1);border:1px solid var(--bd)}
+button.sm{width:auto;padding:7px 14px;margin:0;font-size:13px}
 button.x{background:none;border:0;color:var(--r);cursor:pointer;font-size:16px}
+a.wal{color:var(--g);text-decoration:none;font-weight:600;white-space:nowrap}
 .pick .chip{cursor:pointer;background:rgba(255,255,255,.06);color:var(--tx)}.pick .chip.sel{background:var(--b);border-color:var(--b)}.pick .chip.paid{opacity:.4}
-#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1b1f45;border:1px solid var(--bd);padding:12px 18px;border-radius:12px;display:none;z-index:9;max-width:90%}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1b1f45;border:1px solid var(--bd);padding:12px 18px;border-radius:12px;display:none;z-index:30;max-width:90%;box-shadow:0 10px 40px #000a}
 .pend{background:#ffc8572a;color:var(--y);padding:8px 12px;border-radius:10px;font-size:13px;margin-bottom:10px;display:none}
 .note{font-size:12px;color:var(--mu);margin-top:8px;line-height:1.5}
+.sum{font-size:13px;color:var(--mu);margin:8px 0;display:flex;gap:14px;flex-wrap:wrap}
+footer{text-align:center;color:var(--mu);font-size:12px;margin-top:30px}
 </style>
 </head>
 <body>
-<header><h1 id="ttl">Tower Fund</h1><div class="sub" id="sub"></div></header>
-<div class="hero" id="hero"><img alt="Our tower" src="tower.jpg" onload="this.parentNode.classList.add('on')" onerror="this.parentNode.classList.remove('on')"></div>
-<nav id="nav"><button data-t="ov" class="on">📊 Overview</button><button data-t="mem">🏠 Who paid</button><button data-t="led">📒 Ledger</button><button data-t="pl">🛒 Planned</button><button data-t="ad">🔐 Admin</button></nav>
+<header><div class="logo">🏢</div><div><h1 id="ttl">Tower Fund</h1><div class="sub" id="sub"></div></div></header>
+<div class="hero" id="hero"><img alt="Our tower" src="tower.jpg" onload="this.parentNode.classList.add('on')" onerror="this.parentNode.classList.remove('on')"><div class="cap" id="hcap"></div></div>
+<nav id="nav"><button data-t="ov" class="on">📊 Overview</button><button data-t="mem">🏠 Who paid</button><button data-t="led">📒 Ledger</button><button data-t="pl">🛒 Planned</button><button data-t="act">🕘 Activity</button><button data-t="ad">🔐 Admin</button></nav>
 <main>
 <section id="ov" class="on">
+ <div class="banner" id="banner"></div>
  <div class="grid kpis" id="kpis"></div>
- <h3 style="margin:20px 0 8px;color:#dfe3ff">Monthly contributions – who paid &amp; who is pending</h3>
+ <h3 style="margin:22px 0 8px;color:#e4e7ff">Monthly contributions – who paid &amp; who is pending</h3>
+ <div class="fbar"><input id="ov_q" placeholder="🔎 Search flat no. or name"><div class="pills" id="ov_v" style="margin:0"><button data-v="all" class="on">All</button><button data-v="paid">✅ Paid</button><button data-v="pending">🔴 Pending</button></div></div>
  <div class="grid two" id="months" style="margin-top:0"></div>
  <div class="grid two">
   <div class="card"><h3>Where the money went</h3><canvas id="c1"></canvas></div>
@@ -77,34 +108,47 @@ button.x{background:none;border:0;color:var(--r);cursor:pointer;font-size:16px}
 <section id="mem">
  <div class="card" style="margin-bottom:14px"><h3>Check your flat</h3><select id="fsel"></select><div id="fdet" style="margin-top:12px"></div></div>
  <div class="card"><h3>All flats</h3><div class="pills" id="mpills"></div>
+  <div class="fbar"><input id="m_q" placeholder="🔎 Search flat no. or name"><div class="pills" id="m_st" style="margin:0"><button data-s="all" class="on">All</button><button data-s="ok">✅ Paid</button><button data-s="part">🟡 Part</button><button data-s="no">🔴 Not paid</button></div></div>
   <div class="legend"><span><i class="dot" style="background:var(--g)"></i>Paid</span><span><i class="dot" style="background:var(--y)"></i>Part paid</span><span><i class="dot" style="background:var(--r)"></i>Not paid</span></div>
   <div class="flats" id="flats"></div></div>
 </section>
-<section id="led"><div class="card"><h3>Full ledger (old balance → new balance)</h3><div class="sc"><table id="ledt"></table></div></div></section>
-<section id="pl"><div class="grid kpis" id="plk"></div><div class="card" style="margin-top:14px"><h3>Planned purchases / repairs</h3><div class="sc"><table id="plt"></table></div></div></section>
+<section id="led"><div class="card"><h3>📒 Full ledger</h3>
+ <div class="note" style="margin:-4px 0 8px">Filter every column. Amount filters: <b>&gt;1000</b>, <b>&lt;=500</b>, <b>=4000</b>, <b>1000-5000</b>. Click a column title to sort.</div>
+ <div class="sum" id="led_sum"></div>
+ <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap"><button class="act sec sm" data-clear="led">✖ Clear filters</button><button class="act sec sm" id="led_csv">⬇ Export CSV</button></div>
+ <div class="sc"><table><thead id="led_h"></thead><tbody id="led_b"></tbody></table></div></div></section>
+<section id="pl"><div class="grid kpis" id="plk"></div><div class="card" style="margin-top:14px"><h3>🛒 Planned purchases / repairs</h3>
+ <div class="sum" id="pl_sum"></div><button class="act sec sm" data-clear="pl" style="margin-bottom:8px">✖ Clear filters</button>
+ <div class="sc"><table><thead id="pl_h"></thead><tbody id="pl_b"></tbody></table></div></div></section>
+<section id="act"><div class="card"><h3>🕘 Activity – who added, edited or deleted what</h3>
+ <div class="note" style="margin:-4px 0 8px">Every change made by an admin is recorded here with the person's name and time.</div>
+ <div class="sum" id="log_sum"></div><button class="act sec sm" data-clear="log" style="margin-bottom:8px">✖ Clear filters</button>
+ <div class="sc"><table><thead id="log_h"></thead><tbody id="log_b"></tbody></table></div></div></section>
 <section id="ad">
- <div class="card" id="adLogin" style="max-width:420px;margin:20px auto">
+ <div class="card" id="adLogin" style="max-width:430px;margin:20px auto">
   <h3 id="lgT">🔐 Admin login</h3>
+  <div id="l_namew" style="display:none"><label>Your name (shown in the activity log)</label><input id="l_name"></div>
   <label>Admin ID</label><input id="l_id" autocomplete="username">
   <label>Password</label><input id="l_pw" type="password" autocomplete="current-password">
   <div id="l_pw2w" style="display:none"><label>Confirm password</label><input id="l_pw2" type="password"></div>
   <button class="act" id="lgBtn">Login</button>
   <div class="note" id="lgN"></div></div>
  <div id="adPanel" style="display:none">
- <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>🔓 Admin mode</b><button class="act sec" id="logout" style="width:auto;margin:0;padding:8px 16px">Logout</button></div>
- <div class="pend" id="pend">⚠ Unsaved changes. Press "Save to GitHub".</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap"><b id="who">🔓 Admin mode</b><button class="act sec sm" id="logout">Logout</button></div>
+ <div class="pend" id="pend"></div>
  <div class="grid two" style="margin-top:0">
   <div class="card"><h3>🔗 GitHub connection</h3>
-   <div id="vaultOk" class="note" style="display:none;color:var(--g);margin:0 0 8px">✅ Connected. Every change you make is saved automatically – no token needed, just your ID &amp; password.</div>
+   <div id="vaultOk" class="note" style="display:none;color:var(--g);margin:0 0 8px">✅ Connected. Every change saves automatically – no token needed, just ID &amp; password.</div>
    <label>Repository (owner/repo)</label><input id="repo" placeholder="Pankajkataria1981/menara-fund">
    <label>Branch</label><input id="branch" value="main">
    <div id="vaultSetup">
-    <label>Access token (needed only this one time)</label><input id="tok" type="password" placeholder="github_pat_...">
-    <label>Your admin password (used to lock the token)</label><input id="vpw" type="password" autocomplete="current-password">
+    <label>Access token (needed only once per admin)</label><input id="tok" type="password" placeholder="github_pat_...">
+    <label>Your admin password (locks the token)</label><input id="vpw" type="password" autocomplete="current-password">
     <button class="act" id="vaultBtn">🔒 Connect &amp; lock token</button></div>
+   <div id="tokRep" style="display:none"><button class="act sec" id="tokBtn">🔄 Replace token (owner)</button></div>
    <button class="act sec" id="pushBtn">💾 Save now</button>
    <button class="act sec" id="dlBtn">⬇ Download data.json</button>
-   <div class="note">The token is stored encrypted with your admin password, so only someone who knows the password can use it. Use a strong password (10+ characters) and a token limited to this one repository.</div></div>
+   <div class="note">The token is stored encrypted with each admin's own password. Use strong passwords (10+ characters) and a token limited to this one repository.</div></div>
   <div class="card"><h3>✅ Record monthly contributions</h3>
    <label>Month</label><select id="c_m"></select>
    <label>Date</label><input type="date" id="c_d"><label>Received by</label><input id="c_b" placeholder="e.g. Pankaj">
@@ -120,7 +164,7 @@ button.x{background:none;border:0;color:var(--r);cursor:pointer;font-size:16px}
   <div class="card"><h3>➖ Expense</h3>
    <label>Date</label><input type="date" id="e_d"><label>Category</label><input id="e_c" list="cats" placeholder="Diwali Lighting"><datalist id="cats"></datalist>
    <label>Amount (₹)</label><input type="number" id="e_a"><label>Paid by</label><input id="e_b" placeholder="Arun / Nitin / Pankaj">
-   <label>Paid to</label><input id="e_p"><label>Details</label><input id="e_n"><button class="act" id="addE">Add expense</button></div>
+   <label>Paid to</label><input id="e_p"><label>Details</label><input id="e_n"><label>Bill / photo link (optional)</label><input id="e_bill" placeholder="https://…"><button class="act" id="addE">Add expense</button></div>
   <div class="card"><h3>➕ Other money received</h3>
    <label>Date</label><input type="date" id="i_d"><label>Flat (optional)</label><select id="i_f"></select>
    <label>Amount (₹)</label><input type="number" id="i_a"><label>Received by</label><input id="i_b"><label>Note</label><input id="i_n" placeholder="Donation / special collection">
@@ -128,33 +172,64 @@ button.x{background:none;border:0;color:var(--r);cursor:pointer;font-size:16px}
   <div class="card"><h3>🛒 Planned purchase</h3>
    <label>Item</label><input id="p_i"><label>Approx cost (₹, blank = to be confirmed)</label><input type="number" id="p_c">
    <label>Priority</label><select id="p_p"><option>High</option><option>Medium</option><option>Low</option></select><button class="act" id="addP">Add</button></div>
-  <div class="card"><h3>🏢 Tower name</h3><label>Name</label><input id="s_n"><button class="act sec" id="saveS">Apply</button></div>
-  <div class="card"><h3>🔑 Change admin ID / password</h3><label>Current password</label><input id="n_cp" type="password"><label>New ID</label><input id="n_id"><label>New password</label><input id="n_pw" type="password"><button class="act" id="chgBtn">Change</button><div class="note">After changing, press "Save to GitHub" so it applies everywhere.</div></div>
-  <div class="card"><h3>📋 WhatsApp update</h3><textarea id="wa" rows="10" readonly></textarea><button class="act" id="copyWa">Copy message</button></div>
+  <div class="card"><h3>⚙ Tower settings</h3><label>Tower name</label><input id="s_n">
+   <label>Payment details for WhatsApp reminders (UPI / bank / payee)</label><textarea id="s_pay" rows="3" placeholder="UPI: name@bank  |  Pay to: Pankaj ji"></textarea><button class="act sec" id="saveS">Apply</button></div>
+  <div class="card"><h3>🔑 My account</h3><label>Display name</label><input id="n_nm"><label>Current password</label><input id="n_cp" type="password"><label>New password (blank = keep)</label><input id="n_pw" type="password"><button class="act" id="chgBtn">Update my account</button></div>
+  <div class="card" id="usersCard"><h3>👥 Admin users</h3><div id="ulist"></div>
+   <label>New admin ID</label><input id="u_id"><label>Name</label><input id="u_nm"><label>Temporary password (8+ chars)</label><input id="u_pw" type="password">
+   <button class="act" id="addU">Add admin</button><div class="note">Only the owner can add, reset or remove admins. After removing an admin, replace the GitHub token for safety.</div></div>
  </div>
+ <div class="card" style="margin-top:14px" id="waCard"><h3>📱 WhatsApp messages</h3>
+  <div class="fbar"><div class="pills" id="wa_lang" style="margin:0"><button data-l="en" class="on">English</button><button data-l="hi">हिंदी</button></div>
+   <select id="wa_m"></select></div>
+  <div class="pills" id="wa_k"><button data-k="full" class="on">📋 Full update</button><button data-k="pend" class="on0">🔴 Pending reminder</button><button data-k="thanks">✅ Thank-you (paid)</button></div>
+  <textarea id="wa_t" rows="12"></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="act sm" id="wa_copy">📋 Copy</button><button class="act sm" id="wa_open" style="background:#25d366">💬 Open WhatsApp</button></div>
+  <h3 style="margin:20px 0 6px">Send to individual members</h3>
+  <div class="note" style="margin-top:0" id="wa_note"></div>
+  <div class="pills" style="margin-top:8px" id="wa_md"><button data-d="pending" class="on">🔴 Reminders (pending)</button><button data-d="paid">✅ Thank-you (paid)</button><button data-d="all">All</button></div>
+  <button class="act sm" id="wa_next" style="margin:0 0 8px">▶ Open next reminder</button> <button class="act sec sm" data-clear="wa">✖ Clear filters</button>
+  <div class="sc"><table><thead id="wa_h"></thead><tbody id="wa_b"></tbody></table></div></div>
  <div class="card" style="margin-top:14px"><h3>📇 Master list – flat, name, mobile</h3>
-  <div class="note" style="margin:0 0 10px">Mobile numbers are shown only here (admin with token), never on the member pages. Note: if your GitHub repo is public, the numbers are still inside data.json and readable by anyone who opens that file – use a private repo or leave mobiles blank if that worries you.</div>
-  <div class="sc"><table id="mast"></table></div>
-  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input id="nf_no" placeholder="New flat no." style="flex:1;min-width:110px"><input id="nf_nm" placeholder="Owner name" style="flex:2;min-width:140px"><button class="act" id="addFlat" style="width:auto;margin:0">Add flat</button></div>
+  <div class="note" style="margin:0 0 10px">Mobile numbers are shown only here (logged-in admins), never on member pages. If your repo is public they are still inside data.json – use a private repo or leave mobiles blank if that worries you.</div>
+  <button class="act sec sm" data-clear="mast" style="margin-bottom:8px">✖ Clear filters</button>
+  <div class="sc"><table><thead id="mast_h"></thead><tbody id="mast_b"></tbody></table></div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input id="nf_no" placeholder="New flat no." style="flex:1;min-width:110px"><input id="nf_nm" placeholder="Owner name" style="flex:2;min-width:140px"><button class="act sm" id="addFlat">Add flat</button></div>
   <label style="margin-top:14px">Bulk import – one flat per line: <b>flat, name, mobile</b></label>
   <textarea id="bulk" rows="4" placeholder="101, Rakesh Sharma, 9876543210"></textarea>
   <button class="act" id="bulkBtn">Import list</button></div>
  </div>
 </section>
 </main>
+<footer id="foot"></footer>
 <div id="ov2" style="position:fixed;inset:0;background:#000b;display:none;z-index:20;overflow:auto"><div class="card" id="ovc" style="max-width:480px;margin:24px auto;background:#1b1f45"></div></div>
 <div id="msg"></div>
 <script>
-let D,C,pending=false,charts={},selMonth='all',pick=new Set();
+let D,C,pending=false,charts={},selMonth='all',pick=new Set(),animated=false;
+const F={ovq:'',ovv:'all',mq:'',ms:'all'};
+const FT={led:{},pl:{},log:{},mast:{},wa:{}},SORT={};
+const WA={lang:'en',kind:'full',dmode:'pending',sent:new Set()};
 const $=s=>document.querySelector(s);
 const inr=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
 const fd=s=>new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
-const ml=id=>new Date(id+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+const dt=i=>i?new Date(i).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const mlx=(id,l)=>new Date(id+'-01T00:00:00').toLocaleDateString(l==='hi'?'hi-IN':'en-IN',{month:'long',year:'numeric'});
+const ml=id=>mlx(id,'en');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',3500)};
+const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',4000)};
 const rateFor=(m,f)=>m.custom&&m.custom[f]!=null?+m.custom[f]:+m.rate;
-const isAdmin=()=>sessionStorage.getItem('towerAuth')==='1',getTok=()=>sessionStorage.getItem('towerTok')||'';
-async function load(){try{D=await (await fetch('data.json?'+Date.now())).json()}catch(e){$('main').innerHTML='<div class="card">Could not load data.json. Open the published GitHub Pages link.</div>';return}init()}
+const getTok=()=>sessionStorage.getItem('towerTok')||'';
+const adminOf=id=>(D.settings.admins||[]).find(a=>a.id.toLowerCase()===String(id||'').toLowerCase());
+const me=()=>adminOf(sessionStorage.getItem('towerUser'));
+const meName=()=>me()?.name||me()?.id||'Admin';
+const isOwner=()=>me()?.role==='owner';
+const isAdmin=()=>sessionStorage.getItem('towerAuth')==='1'&&!!me();
+function migrate(){const s=D.settings;if(!s.admins){s.admins=[];if(s.admin){s.admins.push({id:s.admin.id,name:s.admin.id,role:'owner',salt:s.admin.salt,hash:s.admin.hash,vault:s.vault||null})}}delete s.admin;delete s.vault;D.log=D.log||[]}
+function logAct(action,text){(D.log=D.log||[]).push({at:new Date().toISOString(),user:meName(),action,text});if(D.log.length>800)D.log=D.log.slice(-800)}
+const stamp=o=>{o.createdBy=meName();o.createdAt=new Date().toISOString();return o};
+const touch=o=>{o.editedBy=meName();o.editedAt=new Date().toISOString()};
+const txs=t=>`${t.type==='expense'?'Expense':t.type==='income'?'Received':'Opening balance'} ${inr(t.amount)} – ${t.category}${t.flat?' (Flat '+t.flat+')':''}${t.month?' '+ml(t.month):''}`;
+async function load(){try{D=await (await fetch('data.json?'+Date.now())).json();migrate()}catch(e){$('main').innerHTML='<div class="card">Could not load data.json. Open the published GitHub Pages link.</div>';return}init()}
 
 function calc(){
  const ord={opening:0,income:1,expense:2};
@@ -170,96 +245,109 @@ function calc(){
   D.flats.forEach(f=>{const r=rateFor(m,f.no),p=paid[f.no+'|'+m.id]||0;expct+=r;col+=p;pendAmt+=Math.max(0,r-p);
    if(r>0){if(p>=r)okL.push(f.no);else if(p>0)ptL.push(f.no);else noL.push(f.no)}});
   return{...m,expct,col,pendAmt,okL,noL,ptL}});
- const pendTot=ms.reduce((s,m)=>s+m.pendAmt,0);
+ const pendTot=ms.reduce((s,m)=>s+m.pendAmt,0),expTot=ms.reduce((s,m)=>s+m.expct,0),colTot=ms.reduce((s,m)=>s+m.col,0);
  const planned=D.planned.filter(p=>p.status!=='bought');
  const pk=planned.reduce((s,p)=>s+(+p.cost||0),0),tbc=planned.filter(p=>!+p.cost).length;
- return{tx,rows,bal,inc,exp,open,cats,mon,hold,paid,ms,pendTot,planned,pk,tbc,short:Math.max(0,-bal)};
+ return{tx,rows,bal,inc,exp,open,cats,mon,hold,paid,ms,pendTot,expTot,colTot,planned,pk,tbc,short:Math.max(0,-bal)};
 }
 function flatStatus(no,mid){
  const list=mid==='all'?C.ms:C.ms.filter(m=>m.id===mid);let due=0,pd=0;
  list.forEach(m=>{const r=rateFor(m,no),p=C.paid[no+'|'+m.id]||0;due+=r;pd+=Math.min(p,r)});
  return{due,pd,left:due-pd,st:due===0?'na':pd>=due?'ok':pd>0?'part':'no'};
 }
+const fmatch=(no,q)=>{if(!q)return true;const f=D.flats.find(x=>x.no===no)||{no};return(f.no+' '+(f.name||'')).toLowerCase().includes(q.trim().toLowerCase())};
+function numTest(expr,v){expr=String(expr).replace(/[₹,\s]/g,'');if(!expr)return true;let m;
+ if(m=expr.match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/))return v>=+m[1]&&v<=+m[2];
+ if(m=expr.match(/^(>=|<=|>|<|=)?(-?\d+(?:\.\d+)?)$/)){const n=+m[2],o=m[1]||'=';return o==='>'?v>n:o==='<'?v<n:o==='>='?v>=n:o==='<='?v<=n:v===n}
+ return true}
+
+/* ---------- generic filterable tables ---------- */
+const TB={
+ led:{h:'#led_h',b:'#led_b',cols:[['date','Date','text'],['details','Details','text'],['type','Type','sel'],['who','Who','text'],['amt','Amount','num'],['old','Old bal.','num'],['new','New bal.','num'],['by','Entered by','sel'],['ed','Edited by','sel'],['act','','']],sort:{k:'date',d:-1}},
+ pl:{h:'#pl_h',b:'#pl_b',cols:[['item','Item','text'],['pri','Priority','sel'],['cost','Approx cost','num'],['st','Status','sel'],['by','Added by','sel'],['act','','']]},
+ log:{h:'#log_h',b:'#log_b',cols:[['at','When','text'],['user','Who','sel'],['action','Action','sel'],['text','Details','text']],sort:{k:'at',d:-1}},
+ mast:{h:'#mast_h',b:'#mast_b',cols:[['flat','Flat','text'],['name','Name','text'],['mobile','Mobile','text'],['due','Due','num'],['act','','']]},
+ wa:{h:'#wa_h',b:'#wa_b',cols:[['flat','Flat','text'],['name','Name','text'],['mobile','Mobile','text'],['st','Status','sel'],['amt','Amount','num'],['act','','']]}
+};
+function tHead(tb){const T=TB[tb],opts={};T.cols.forEach(([k,,t])=>{if(t==='sel')opts[k]=[...new Set(T.all.map(r=>r.v[k]).filter(x=>x!==''&&x!=null))].sort()});
+ const sig=JSON.stringify([opts,SORT[tb]||T.sort||0]);if(T.sig===sig)return;T.sig=sig;const f=FT[tb],s=SORT[tb]||T.sort||{};
+ $(T.h).innerHTML='<tr>'+T.cols.map(([k,t,ty])=>`<th ${ty?`data-s="${k}"`:''}>${t}${s.k===k?(s.d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr><tr class="fr">'+T.cols.map(([k,t,ty])=>`<th>${ty==='sel'?`<select data-k="${k}"><option value="">All</option>${opts[k].map(o=>`<option value="${esc(o)}" ${f[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`:ty?`<input data-k="${k}" value="${esc(f[k]||'')}" placeholder="${ty==='num'?'e.g. >1000':'filter…'}">`:''}</th>`).join('')+'</tr>'}
+function tBody(tb){const T=TB[tb];T.all=T.rows();tHead(tb);const f=FT[tb];
+ let fr=T.all.filter(r=>T.cols.every(([k,,ty])=>{const q=(f[k]||'').trim();if(!q||!ty)return true;const v=r.v[k];return ty==='text'?String(v).toLowerCase().includes(q.toLowerCase()):ty==='sel'?String(v)===q:numTest(q,+v)}));
+ const s=SORT[tb]||T.sort;if(s)fr=fr.slice().sort((a,b)=>{const x=a.v[s.k],y=b.v[s.k];return(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))*s.d});
+ T.fr=fr;$(T.b).innerHTML=fr.map(r=>r.html).join('')||`<tr><td colspan="${T.cols.length}" class="note">No matching entries</td></tr>`;T.sum&&T.sum(fr,T.all)}
+Object.keys(TB).forEach(tb=>{const h=$(TB[tb].h);
+ h.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;FT[tb][k]=e.target.value;tBody(tb)});
+ h.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||e.target.tagName!=='SELECT')return;FT[tb][k]=e.target.value;tBody(tb)});
+ h.addEventListener('click',e=>{const th=e.target.closest('th[data-s]');if(!th)return;const k=th.dataset.s,s=SORT[tb]||TB[tb].sort||{};SORT[tb]={k,d:s.k===k?-s.d:1};tBody(tb)})});
+document.addEventListener('click',e=>{const c=e.target.dataset?.clear;if(c){FT[c]={};TB[c].sig=null;tBody(c)}});
+
+TB.led.rows=()=>C.rows.slice().reverse().map(r=>{
+ const who=r.type==='income'?`${r.flat?'Flat '+r.flat:''} ${r.party||''} ${r.month?ml(r.month):''} recd by ${r.by}`:r.type==='expense'?`paid by ${r.by} ${r.party?'to '+r.party:''}`:`with ${r.by}`;
+ const bill=r.bill?` <a class="wal" href="${esc(r.bill)}" target="_blank" rel="noopener">🧾</a>`:'';
+ const whoH=r.type==='income'?(r.flat?'Flat '+r.flat+(r.party?' ('+esc(r.party)+')':''):'')+(r.month?'<br>'+ml(r.month):'')+'<br>Recd by '+esc(r.by):r.type==='expense'?'Paid by '+esc(r.by)+(r.party?'<br>To '+esc(r.party):''):'With '+esc(r.by);
+ return{v:{date:r.date+' '+fd(r.date),details:r.category+' '+r.desc,type:r.type,who,amt:+r.amount,old:r.before,new:r.after,by:r.createdBy||'',ed:r.editedBy||''},
+ html:`<tr><td>${fd(r.date)}</td><td><b>${esc(r.category)}</b>${bill}<br><span style="color:var(--mu)">${esc(r.desc)}</span></td><td><span class="badge ${r.type}">${r.type}</span></td><td>${whoH}</td>
+ <td class="${r.type==='expense'?'neg':'pos'}"><b>${r.type==='expense'?'−':'+'}${inr(r.amount)}</b></td><td>${inr(r.before)}</td><td><b class="${r.after<0?'neg':''}">${inr(r.after)}</b></td>
+ <td>${r.createdBy?esc(r.createdBy)+`<small class="t">${dt(r.createdAt)}</small>`:'<span class="note">—</span>'}</td><td>${r.editedBy?esc(r.editedBy)+`<small class="t">${dt(r.editedAt)}</small>`:'<span class="note">—</span>'}</td>
+ <td style="white-space:nowrap">${isAdmin()?`${r.type==='income'&&r.flat?`<button class="x" title="WhatsApp receipt" onclick="sendReceipt('${r.id}')">💬</button>`:''}<button class="x" onclick="editTx('${r.id}')">✏️</button><button class="x" onclick="delTx('${r.id}')">🗑</button>`:''}</td></tr>`}});
+TB.led.sum=(fr,all)=>{const a=fr.filter(r=>r.v.type==='income').reduce((s,r)=>s+r.v.amt,0),e=fr.filter(r=>r.v.type==='expense').reduce((s,r)=>s+r.v.amt,0);
+ $('#led_sum').innerHTML=`<span>Showing <b>${fr.length}</b> of ${all.length}</span><span class="pos">Received ${inr(a)}</span><span class="neg">Spent ${inr(e)}</span>`};
+TB.pl.rows=()=>D.planned.map(p=>({v:{item:p.item,pri:p.priority,cost:+p.cost||0,st:p.status==='bought'?'Done':'Planned',by:p.createdBy||''},
+ html:`<tr><td><b>${esc(p.item)}</b></td><td><span class="badge ${p.priority}">${p.priority}</span></td><td>${+p.cost?inr(p.cost):'<span class="warn">To be confirmed</span>'}</td><td>${p.status==='bought'?'✅ Done':'🕒 Planned'}</td>
+ <td>${p.createdBy?esc(p.createdBy)+`<small class="t">${dt(p.createdAt)}</small>`:'<span class="note">—</span>'}${p.editedBy?`<small class="t">edited: ${esc(p.editedBy)}</small>`:''}</td>
+ <td style="white-space:nowrap">${isAdmin()?`<button class="x" onclick="editP('${p.id}')">✏️</button><button class="x" onclick="togP('${p.id}')">✔</button><button class="x" onclick="delP('${p.id}')">🗑</button>`:''}</td></tr>`}));
+TB.pl.sum=(fr,all)=>{$('#pl_sum').innerHTML=`<span>Showing <b>${fr.length}</b> of ${all.length}</span><span class="warn">Known cost ${inr(fr.reduce((s,r)=>s+r.v.cost,0))}</span>`};
+TB.log.rows=()=>(D.log||[]).slice().reverse().map(l=>({v:{at:l.at+' '+dt(l.at),user:l.user,action:l.action,text:l.text},
+ html:`<tr><td style="white-space:nowrap">${dt(l.at)}</td><td><b>${esc(l.user)}</b></td><td><span class="badge ${/Delete|Remove/.test(l.action)?'expense':/Add|Record/.test(l.action)?'income':'opening'}">${esc(l.action)}</span></td><td>${esc(l.text)}</td></tr>`}));
+TB.log.sum=(fr,all)=>{$('#log_sum').innerHTML=`<span>Showing <b>${fr.length}</b> of ${all.length} actions</span>`};
+const dues=no=>{let d=0,ms=[];C.ms.forEach(m=>{const l=rateFor(m,no)-(C.paid[no+'|'+m.id]||0);if(l>0){d+=l;ms.push(m.id)}});return[d,ms]};
+TB.mast.rows=()=>D.flats.map((f,i)=>{const[d]=dues(f.no);return{v:{flat:f.no,name:f.name||'',mobile:f.mobile||'',due:d},
+ html:`<tr><td><b>${f.no}</b></td><td><input value="${esc(f.name)}" onchange="setFlat(${i},'name',this.value)" style="min-width:140px"></td><td><input value="${esc(f.mobile||'')}" inputmode="tel" onchange="setFlat(${i},'mobile',this.value)" style="min-width:130px"></td>
+ <td class="${d?'neg':'pos'}">${d?inr(d):'✔'}</td><td><button class="x" onclick="delFlat(${i})">🗑</button></td></tr>`}});
+
 function init(){
  C=calc();const N=D.flats.length;
- $('#ttl').textContent=D.settings.towerName+' – Fund Tracker';document.title=D.settings.towerName+' Fund';
+ $('#ttl').textContent=D.settings.towerName+' – Fund Tracker';document.title=D.settings.towerName+' Fund';$('#hcap').textContent=D.settings.towerName;
  $('#sub').textContent=(D.settings.note||'')+' • Last entry: '+(C.tx.length?fd(C.tx.at(-1).date):'-');
- const funds=C.open+C.inc,after=Math.max(0,C.short-C.pendTot);
- $('#kpis').innerHTML=[
-  ['c','Total funds',inr(funds),'',`Old ${inr(C.open)} + collected ${inr(C.inc)}`],
-  ['b','Total expenditure',inr(C.exp),'neg',''],
-  ['e','Current balance',inr(C.bal),C.bal>=0?'pos':'neg',C.bal<0?'Shortfall – tower owes members':'Available in fund'],
-  ['d','Pending contributions',inr(C.pendTot),'warn',C.ms.map(m=>ml(m.id).split(' ')[0].slice(0,3)+' '+inr(m.pendAmt)).join(' • ')],
-  ['a','If all pending paid',inr(C.bal+C.pendTot),C.bal+C.pendTot>=0?'pos':'neg',after?`Still short ${inr(after)}`:'Fund fully covered']
- ].map(k=>`<div class="card kpi ${k[0]}"><div class="l">${k[1]}</div><div class="v ${k[3]}">${k[2]}</div><div class="s">${k[4]}</div></div>`).join('');
- $('#months').innerHTML=C.ms.slice().reverse().map(m=>{const pc=m.expct?m.col/m.expct*100:0;
-  return`<div class="card mc"><h3>${ml(m.id)}<span class="rate">₹${m.rate} per flat</span></h3>
-  <div class="bar"><i style="width:${Math.min(100,pc)}%"></i></div>
-  <div class="row"><span>Collected <b class="pos">${inr(m.col)}</b></span><span>Expected ${inr(m.expct)}</span></div>
-  <div class="row"><span>Pending <b class="neg">${inr(m.pendAmt)}</b></span><span>${m.okL.length} paid • ${m.noL.length+m.ptL.length} pending</span></div>
-  <div class="lb">✅ Paid (${m.okL.length})</div><div class="chips">${m.okL.map(f=>`<span class="chip ok">${f}</span>`).join('')||'<span class="note">None yet</span>'}</div>
-  <div class="lb">🔴 Not paid (${m.noL.length+m.ptL.length})</div><div class="chips">${m.noL.map(f=>`<span class="chip no">${f}</span>`).join('')}${m.ptL.map(f=>`<span class="chip pt">${f} part</span>`).join('')||''}${!m.noL.length&&!m.ptL.length?'<span class="note">Everyone has paid 🎉</span>':''}</div></div>`}).join('');
+ $('#foot').textContent=`${D.settings.towerName} fund tracker • ${N} flats • data updated by admins only`;
+ const funds=C.open+C.inc,after=Math.max(0,C.short-C.pendTot),pc=C.expTot?C.colTot/C.expTot*100:0;
+ $('#banner').innerHTML=`<div><div class="sub">Contribution collection so far</div><div class="big">${Math.round(pc)}%</div></div>
+  <div style="flex:1 1 240px"><div class="bar"><i style="width:${Math.min(100,pc)}%"></i></div><div class="row"><span class="pos">Collected ${inr(C.colTot)}</span><span>Expected ${inr(C.expTot)}</span><span class="neg">Pending ${inr(C.pendTot)}</span></div></div>`;
+ const K=[['c','💰','Total funds',funds,'',`Old ${inr(C.open)} + collected ${inr(C.inc)}`],['b','🧾','Total expenditure',C.exp,'neg',''],
+  ['e','⚖️','Current balance',C.bal,C.bal>=0?'pos':'neg',C.bal<0?'Shortfall – tower owes members':'Available in fund'],
+  ['d','⏳','Pending contributions',C.pendTot,'warn',C.ms.map(m=>ml(m.id).split(' ')[0].slice(0,3)+' '+inr(m.pendAmt)).join(' • ')],
+  ['a','🎯','If all pending paid',C.bal+C.pendTot,C.bal+C.pendTot>=0?'pos':'neg',after?`Still short ${inr(after)}`:'Fund fully covered']];
+ $('#kpis').innerHTML=K.map(k=>`<div class="card kpi ${k[0]}"><span class="ic">${k[1]}</span><div class="l">${k[2]}</div><div class="v ${k[4]}" data-n="${k[3]}">${inr(k[3])}</div><div class="s">${k[5]}</div></div>`).join('');
+ if(!animated){animated=true;document.querySelectorAll('.kpi .v').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/800);el.textContent=inr(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+ renderMonths();
  $('#holders').innerHTML=Object.entries(C.hold).map(([n,v])=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--bd)"><span>👤 ${esc(n)}</span><b class="${v>=0?'pos':'neg'}">${inr(v)}</b></div>`).join('');
- // members
  const opts=D.flats.map(f=>`<option value="${f.no}">Flat ${f.no}${f.name?' – '+esc(f.name):''}</option>`).join('');
- const cur=$('#fsel').value;$('#fsel').innerHTML=opts;if(cur)$('#fsel').value=cur;
- $('#i_f').innerHTML='<option value="">— none —</option>'+opts;
+ const cur=$('#fsel').value;$('#fsel').innerHTML=opts;if(cur)$('#fsel').value=cur;$('#i_f').innerHTML='<option value="">— none —</option>'+opts;
  $('#mpills').innerHTML=['all',...C.ms.map(m=>m.id)].map(id=>`<button data-m="${id}" class="${id===selMonth?'on':''}">${id==='all'?'All months':ml(id)}</button>`).join('');
- $('#mpills').onclick=e=>{if(e.target.dataset.m){selMonth=e.target.dataset.m;init()}};
- $('#flats').innerHTML=D.flats.map(f=>{const s=flatStatus(f.no,selMonth);const c={ok:'s-ok',part:'s-part',no:'s-no',na:'s-na'}[s.st];
-  return`<div class="flat ${c}" data-f="${f.no}"><b>${f.no}</b><small>${esc(f.name)}</small><div class="m ${s.st==='ok'?'pos':s.st==='no'?'neg':'warn'}">${s.st==='ok'?'✔ Paid':s.st==='na'?'—':'Due '+inr(s.left)}</div></div>`}).join('');
- document.querySelectorAll('.flat').forEach(e=>e.onclick=()=>{$('#fsel').value=e.dataset.f;flatDet();scrollTo({top:0,behavior:'smooth'})});
- flatDet();
- // ledger
- $('#ledt').innerHTML='<tr><th>Date</th><th>Details</th><th>Type</th><th>Who</th><th>Amount</th><th>Old bal.</th><th>New bal.</th><th></th></tr>'+
-  C.rows.slice().reverse().map(r=>`<tr><td>${fd(r.date)}</td><td><b>${esc(r.category)}</b><br><span style="color:var(--mu)">${esc(r.desc)}</span></td><td><span class="badge ${r.type}">${r.type}</span></td>
-  <td>${r.type==='income'?(r.flat?'Flat '+r.flat+(r.party?' ('+esc(r.party)+')':''):'')+(r.month?'<br>'+ml(r.month):'')+'<br>Recd by '+esc(r.by):r.type==='expense'?'Paid by '+esc(r.by)+(r.party?'<br>To '+esc(r.party):''):'With '+esc(r.by)}</td>
-  <td class="${r.type==='expense'?'neg':'pos'}"><b>${r.type==='expense'?'−':'+'}${inr(r.amount)}</b></td><td>${inr(r.before)}</td><td><b class="${r.after<0?'neg':''}">${inr(r.after)}</b></td>
-  <td>${isAdmin()?`<button class="x" onclick="editTx('${r.id}')">✏️</button><button class="x" onclick="delTx('${r.id}')">🗑</button>`:''}</td></tr>`).join('');
- // planned
+ renderFlats();flatDet();
  const need=Math.max(0,C.short+C.pk-C.pendTot),per=Math.ceil(need/N/10)*10;
- $('#plk').innerHTML=[['d','Planned (known cost)',inr(C.pk),'warn',C.tbc?C.tbc+' item(s) cost to be confirmed':''],['b','Current shortfall',inr(C.short),'neg',''],['c','Pending contributions',inr(C.pendTot),'warn','if all members pay'],
-  ['e','Still needed after dues',inr(need),need?'neg':'pos',`≈ ${inr(per)} extra per flat (${N} flats)`]].map(k=>`<div class="card kpi ${k[0]}"><div class="l">${k[1]}</div><div class="v ${k[3]}">${k[2]}</div><div class="s">${k[4]}</div></div>`).join('');
- $('#plt').innerHTML='<tr><th>Item</th><th>Priority</th><th>Approx cost</th><th>Status</th><th></th></tr>'+D.planned.map(p=>`<tr><td><b>${esc(p.item)}</b></td><td><span class="badge ${p.priority}">${p.priority}</span></td><td>${+p.cost?inr(p.cost):'<span class="warn">To be confirmed</span>'}</td><td>${p.status==='bought'?'✅ Done':'🕒 Planned'}</td>
-  <td>${isAdmin()?`<button class="x" onclick="editP('${p.id}')">✏️</button><button class="x" onclick="togP('${p.id}')">✔</button><button class="x" onclick="delP('${p.id}')">🗑</button>`:''}</td></tr>`).join('');
- // admin bits
+ $('#plk').innerHTML=[['d','🛒','Planned (known cost)',inr(C.pk),'warn',C.tbc?C.tbc+' item(s) cost to be confirmed':''],['b','📉','Current shortfall',inr(C.short),'neg',''],['c','⏳','Pending contributions',inr(C.pendTot),'warn','if all members pay'],
+  ['e','🎯','Still needed after dues',inr(need),need?'neg':'pos',`≈ ${inr(per)} extra per flat (${N} flats)`]].map(k=>`<div class="card kpi ${k[0]}"><span class="ic">${k[1]}</span><div class="l">${k[2]}</div><div class="v ${k[4]}">${k[3]}</div><div class="s">${k[5]}</div></div>`).join('');
+ tBody('led');tBody('pl');tBody('log');
  $('#cats').innerHTML=[...new Set(D.transactions.map(t=>t.category))].map(c=>`<option>${esc(c)}`).join('');
  const mcur=$('#c_m').value;$('#c_m').innerHTML=C.ms.map(m=>`<option value="${m.id}">${ml(m.id)} (₹${m.rate})</option>`).join('');if(mcur)$('#c_m').value=mcur;else $('#c_m').value=C.ms.at(-1)?.id;
- $('#s_n').value=D.settings.towerName;$('#s_dr').value=D.settings.defaultRate||200;
- if(!$('#m_r').value)$('#m_r').value=D.settings.defaultRate||200;
+ $('#s_n').value=D.settings.towerName;$('#s_pay').value=D.settings.payInfo||'';$('#s_dr').value=D.settings.defaultRate||200;if(!$('#m_r').value)$('#m_r').value=D.settings.defaultRate||200;
  $('#mlist').innerHTML=C.ms.map(m=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--bd)"><span>${ml(m.id)} = <b>₹${m.rate}</b></span><span><button class="x" onclick="editM('${m.id}')">✏️</button><button class="x" onclick="delM('${m.id}')">🗑</button></span></div>`).join('');
- authUI();master();chips();$('#pend').style.display=pending?'block':'none';$('#wa').value=wa();drawCharts();
+ authUI();if(isAdmin()){tBody('mast');chips();users();waRender()}
+ $('#pend').style.display=pending?'block':'none';drawCharts();
 }
-function master(){
- if(!isAdmin())return;
- const dues=f=>{let d=0,mm=[];C.ms.forEach(m=>{const l=rateFor(m,f)-(C.paid[f+'|'+m.id]||0);if(l>0){d+=l;mm.push(ml(m.id).split(' ')[0])}});return[d,mm]};
- $('#mast').innerHTML='<tr><th>Flat</th><th>Name</th><th>Mobile</th><th>Due</th><th></th><th></th></tr>'+D.flats.map((f,i)=>{const[d,mm]=dues(f.no);
-  let ph=(f.mobile||'').replace(/\D/g,'');if(ph.length===10)ph='91'+ph;
-  const txt=encodeURIComponent(`Dear ${f.name||'Member'} (Flat ${f.no}), your tower contribution of ${inr(d)} is pending for ${mm.join(', ')}. Please pay at the earliest. Thank you – ${D.settings.towerName}`);
-  return`<tr><td><b>${f.no}</b></td><td><input value="${esc(f.name)}" onchange="D.flats[${i}].name=this.value.trim();changed()" style="min-width:140px"></td>
-  <td><input value="${esc(f.mobile||'')}" inputmode="tel" onchange="D.flats[${i}].mobile=this.value.trim();changed()" style="min-width:130px"></td>
-  <td class="${d?'neg':'pos'}">${d?inr(d):'✔'}</td><td>${d&&ph?`<a href="https://wa.me/${ph}?text=${txt}" target="_blank" style="color:var(--g);text-decoration:none">💬 Remind</a>`:''}</td><td><button class="x" onclick="delFlat(${i})">🗑</button></td></tr>`}).join('')}
-async function hsh(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
- const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function mkCred(id,pw){const salt=crypto.getRandomValues(new Uint8Array(12)).reduce((a,x)=>a+x.toString(16).padStart(2,'0'),'');return{id,salt,hash:await hsh(pw,salt)}}
-const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
-async function vKey(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:unhex(salt),iterations:300000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function lock(tok,pw){const salt=hex(crypto.getRandomValues(new Uint8Array(16))),iv=crypto.getRandomValues(new Uint8Array(12));return{salt,iv:hex(iv),data:hex(await crypto.subtle.encrypt({name:'AES-GCM',iv},await vKey(pw,salt),new TextEncoder().encode(tok)))}}
-async function unlock(v,pw){try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unhex(v.iv)},await vKey(pw,v.salt),unhex(v.data)))}catch(e){return''}}
-async function checkPw(pw){const a=D.settings.admin;return !!a&&await hsh(pw,a.salt)===a.hash}
-async function refreshFromGit(){const t=getTok(),r=repoInfo();if(!t||!r.repo)return;try{const g=await fetch(`https://api.github.com/repos/${r.repo}/contents/data.json?ref=${encodeURIComponent(r.branch)}&t=${Date.now()}`,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(g.ok){const j=await g.json();if(j&&j.transactions)D=j}}catch(e){}}
-function authUI(){const on=isAdmin(),has=!!D.settings.admin;
- $('#adLogin').style.display=on?'none':'block';$('#adPanel').style.display=on?'block':'none';
- $('#lgT').textContent=has?'🔐 Admin login':'🔐 First-time setup – create admin ID & password';
- $('#vaultOk').style.display=getTok()?'block':'none';$('#vaultSetup').style.display=getTok()?'none':'block';const ri=repoInfo();if(!$('#repo').value)$('#repo').value=ri.repo;if($('#branch').value==='main'||!$('#branch').value)$('#branch').value=ri.branch;
- $('#pend').textContent=getTok()?'⏳ Saving to GitHub…':'⚠ Unsaved changes – connect GitHub below (one time) or press Save now.';
- $('#lgBtn').textContent=has?'Login':'Create & enter';$('#l_pw2w').style.display=has?'none':'block';
- $('#lgN').textContent=has?'Members cannot make changes. Forgot password? Remove the "admin" block from data.json on GitHub and set up again.':'Choose an ID and a strong password (8+ characters).'}
-function chips(){const mid=$('#c_m').value;const m=C.ms.find(x=>x.id===mid);if(!m)return;
- $('#c_f').innerHTML=D.flats.map(f=>{const done=(C.paid[f.no+'|'+mid]||0)>=rateFor(m,f.no);return`<span class="chip ${done?'paid':''} ${pick.has(f.no)?'sel':''}" data-f="${f.no}">${f.no}${done?' ✓':''}</span>`}).join('')}
-$('#c_f').onclick=e=>{const f=e.target.dataset.f;if(!f)return;pick.has(f)?pick.delete(f):pick.add(f);chips()};
-$('#c_m').onchange=()=>{pick.clear();chips()};
-$('#c_all').onclick=()=>{const m=C.ms.find(x=>x.id===$('#c_m').value);pick=new Set(D.flats.filter(f=>(C.paid[f.no+'|'+m.id]||0)<rateFor(m,f.no)).map(f=>f.no));chips()};
+function renderMonths(){
+ $('#months').innerHTML=C.ms.slice().reverse().map(m=>{const pc=m.expct?m.col/m.expct*100:0,q=F.ovq,v=F.ovv;
+  const chip=(f,c,x='')=>{const fl=D.flats.find(z=>z.no===f);return`<span class="chip ${c}" title="${esc(fl?.name||'')}">${f}${x}${q&&fl?.name?' · '+esc(fl.name.split(' ')[0]):''}</span>`};
+  const ok=m.okL.filter(f=>fmatch(f,q)),no=m.noL.filter(f=>fmatch(f,q)),pt=m.ptL.filter(f=>fmatch(f,q)),R=26,CI=2*Math.PI*R;
+  return`<div class="card mc"><div class="hd"><svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#gr)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${CI*Math.min(1,pc/100)} ${CI}" transform="rotate(-90 32 32)"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#22d3a0"/><stop offset="1" stop-color="#5b8cff"/></linearGradient></defs><text x="32" y="38" text-anchor="middle" style="font-size:16px">${Math.round(pc)}%</text></svg>
+  <div style="flex:1"><h3 style="margin:0">${ml(m.id)} <span class="rate">₹${m.rate} per flat</span></h3><div class="row"><span>Collected <b class="pos">${inr(m.col)}</b></span><span>of ${inr(m.expct)}</span></div><div class="row"><span>Pending <b class="neg">${inr(m.pendAmt)}</b></span><span>${m.okL.length} paid • ${m.noL.length+m.ptL.length} pending</span></div></div></div>
+  ${v!=='pending'?`<div class="lb">✅ Paid (${ok.length}${q?' of '+m.okL.length:''})</div><div class="chips">${ok.map(f=>chip(f,'ok')).join('')||'<span class="note">None</span>'}</div>`:''}
+  ${v!=='paid'?`<div class="lb">🔴 Not paid (${no.length+pt.length}${q?' of '+(m.noL.length+m.ptL.length):''})</div><div class="chips">${no.map(f=>chip(f,'no')).join('')}${pt.map(f=>chip(f,'pt',' part')).join('')}${!no.length&&!pt.length?`<span class="note">${m.noL.length+m.ptL.length?'None':'Everyone has paid 🎉'}</span>`:''}</div>`:''}</div>`}).join('')}
+function renderFlats(){
+ $('#flats').innerHTML=D.flats.filter(f=>fmatch(f.no,F.mq)).map(f=>({f,s:flatStatus(f.no,selMonth)})).filter(x=>F.ms==='all'||x.s.st===F.ms).map(({f,s})=>{const c={ok:'s-ok',part:'s-part',no:'s-no',na:'s-na'}[s.st];
+  return`<div class="flat ${c}" data-f="${f.no}"><b>${f.no}</b><small>${esc(f.name)}</small><div class="m ${s.st==='ok'?'pos':s.st==='no'?'neg':'warn'}">${s.st==='ok'?'✔ Paid':s.st==='na'?'—':'Due '+inr(s.left)}</div></div>`}).join('')||'<div class="note">No flats match</div>'}
 function flatDet(){const no=$('#fsel').value,f=D.flats.find(x=>x.no===no);if(!f)return;
  let tp=0,td=0;const rows=C.ms.map(m=>{const r=rateFor(m,no),p=C.paid[no+'|'+m.id]||0;tp+=p;td+=Math.max(0,r-p);
   return`<tr><td>${ml(m.id)}</td><td>${inr(r)}</td><td class="pos">${inr(p)}</td><td>${p>=r?'<span class="pos">✔ Paid</span>':`<span class="neg">Due ${inr(r-p)}</span>`}</td></tr>`}).join('');
@@ -268,53 +356,82 @@ function flatDet(){const no=$('#fsel').value,f=D.flats.find(x=>x.no===no);if(!f)
  <div style="display:flex;gap:24px;margin:10px 0;flex-wrap:wrap"><div><div class="sub">Paid</div><b class="pos" style="font-size:22px">${inr(tp)}</b></div><div><div class="sub">Balance to pay</div><b class="${td?'neg':'pos'}" style="font-size:22px">${inr(td)}</b></div></div>
  <div class="sc"><table><tr><th>Month</th><th>Contribution</th><th>Paid</th><th>Status</th></tr>${rows}</table></div>
  ${hist.length?'<div class="lb">Payment receipts</div><div class="sc"><table>'+hist.map(r=>`<tr><td>${fd(r.date)}</td><td class="pos">${inr(r.amount)}</td><td>${r.month?ml(r.month):esc(r.category)}</td><td>Recd by ${esc(r.by)}</td></tr>`).join('')+'</table></div>':''}`}
-function wa(){const L=[`*${D.settings.towerName} – Fund Update*`,'',`*Expenses*`];
- Object.entries(C.cats).forEach(([k,v])=>L.push(`• ${k}: ${inr(v)}`));L.push(`*Total expenditure: ${inr(C.exp)}*`,'');
- C.ms.forEach(m=>{L.push(`*${ml(m.id)} (₹${m.rate}/flat)*`,`Received ${inr(m.col)} • Pending ${inr(m.pendAmt)}`,`✅ Paid (${m.okL.length}): ${m.okL.join(', ')||'-'}`,`🔴 Pending (${m.noL.length+m.ptL.length}): ${[...m.noL,...m.ptL].join(', ')||'-'}`,'')});
- L.push(`Previous balance: ${inr(C.open)}`,`Total collected: ${inr(C.inc)}`,`*Current ${C.bal<0?'shortfall':'balance'}: ${inr(Math.abs(C.bal))}*`,`Total pending dues: ${inr(C.pendTot)}`);return L.join('\n')}
 function mk(id,c){if(charts[id])charts[id].destroy();if(window.Chart)charts[id]=new Chart($(id),c)}
 function drawCharts(){if(!window.Chart)return;Chart.defaults.color='#a6abd0';Chart.defaults.borderColor='rgba(255,255,255,.08)';
  const pal=['#5b8cff','#22d3a0','#ffc857','#ff5d7a','#a56bff','#ff9f5b','#4fd1e8'];
  mk('#c1',{type:'doughnut',data:{labels:Object.keys(C.cats),datasets:[{data:Object.values(C.cats),backgroundColor:pal,borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}},cutout:'62%'}});
  mk('#c2',{type:'bar',data:{labels:C.ms.map(m=>ml(m.id)),datasets:[{label:'Expected',data:C.ms.map(m=>m.expct),backgroundColor:'#5b8cff88',borderRadius:6},{label:'Collected',data:C.ms.map(m=>m.col),backgroundColor:'#22d3a0',borderRadius:6}]},options:{plugins:{legend:{position:'bottom'}}}});
  mk('#c3',{type:'line',data:{labels:C.rows.map(r=>fd(r.date)),datasets:[{label:'Balance',data:C.rows.map(r=>r.after),borderColor:'#a56bff',backgroundColor:'#a56bff33',fill:true,tension:.3,pointRadius:3}]},options:{plugins:{legend:{display:false}}}})}
+/* page-level filters */
 $('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===e.target));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));if(t==='ov')drawCharts()};
 $('#fsel').onchange=flatDet;
-(function(){const t=new Date().toISOString().slice(0,10);['#c_d','#e_d','#i_d'].forEach(x=>$(x).value=t);$('#m_m').value=t.slice(0,7)})();
+$('#ov_q').oninput=e=>{F.ovq=e.target.value;renderMonths()};
+$('#ov_v').onclick=e=>{const v=e.target.dataset.v;if(!v)return;F.ovv=v;document.querySelectorAll('#ov_v button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderMonths()};
+$('#m_q').oninput=e=>{F.mq=e.target.value;renderFlats()};
+$('#m_st').onclick=e=>{const v=e.target.dataset.s;if(!v)return;F.ms=v;document.querySelectorAll('#m_st button').forEach(b=>b.classList.toggle('on',b.dataset.s===v));renderFlats()};
+$('#mpills').onclick=e=>{if(e.target.dataset.m){selMonth=e.target.dataset.m;init()}};
+$('#flats').onclick=e=>{const el=e.target.closest('.flat');if(el){$('#fsel').value=el.dataset.f;flatDet();scrollTo({top:0,behavior:'smooth'})}};
+$('#led_csv').onclick=()=>{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=TB.led.fr.map(r=>r.v);const lines=[['Date','Details','Type','Who','Amount','Old balance','New balance','Entered by','Edited by'].join(',')].concat(rows.map(v=>[v.date.slice(0,10),q(v.details),v.type,q(v.who),v.amt,v.old,v.new,q(v.by),q(v.ed)].join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='ledger.csv';a.click()};
+</script>
+<script>
+/* ---------- crypto ---------- */
+async function hsh(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
+ const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+async function mkCred(pw){const salt=hex(crypto.getRandomValues(new Uint8Array(12)));return{salt,hash:await hsh(pw,salt)}}
+async function vKey(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:unhex(salt),iterations:300000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function lock(tok,pw){const salt=hex(crypto.getRandomValues(new Uint8Array(16))),iv=crypto.getRandomValues(new Uint8Array(12));return{salt,iv:hex(iv),data:hex(await crypto.subtle.encrypt({name:'AES-GCM',iv},await vKey(pw,salt),new TextEncoder().encode(tok)))}}
+async function unlock(v,pw){try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unhex(v.iv)},await vKey(pw,v.salt),unhex(v.data)))}catch(e){return''}}
+async function checkPw(a,pw){return !!a&&await hsh(pw,a.salt)===a.hash}
 function repoInfo(){let repo=D.settings.repo||'';if(!repo&&location.hostname.endsWith('github.io'))repo=location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1];return{repo,branch:D.settings.branch||'main'}}
-const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5),changed=()=>{pending=true;init();autoSave()};
-$('#addC').onclick=()=>{const m=C.ms.find(x=>x.id===$('#c_m').value);if(!m||!pick.size||!$('#c_b').value.trim())return toast('Select flats and enter who received');
- pick.forEach(no=>{const f=D.flats.find(x=>x.no===no);D.transactions.push({id:uid('t'),date:$('#c_d').value,type:'income',amount:+$('#c_a').value||rateFor(m,no),category:'Monthly Contribution',desc:ml(m.id)+' contribution',by:$('#c_b').value.trim(),flat:no,party:f.name,month:m.id})});
- const n=pick.size;pick.clear();changed();toast(n+' payment(s) added – press Save to GitHub')};
-$('#saveM').onclick=()=>{const id=$('#m_m').value,r=+$('#m_r').value;if(!id||isNaN(r))return toast('Choose month and amount');const m=D.months.find(x=>x.id===id);m?m.rate=r:D.months.push({id,rate:r});changed()};
-$('#saveD').onclick=()=>{D.settings.defaultRate=+$('#s_dr').value||200;changed()};
-$('#m_m').onchange=()=>{const m=D.months.find(x=>x.id===$('#m_m').value);$('#m_r').value=m?m.rate:(D.settings.defaultRate||200)};
-$('#addE').onclick=()=>{const a=+$('#e_a').value;if(!a||!$('#e_c').value||!$('#e_b').value)return toast('Enter category, amount, paid by');
- D.transactions.push({id:uid('t'),date:$('#e_d').value,type:'expense',amount:a,category:$('#e_c').value.trim(),desc:$('#e_n').value,by:$('#e_b').value.trim(),flat:'',party:$('#e_p').value,month:''});['#e_a','#e_n','#e_p'].forEach(s=>$(s).value='');changed()};
-$('#addI').onclick=()=>{const a=+$('#i_a').value;if(!a||!$('#i_b').value)return toast('Enter amount and receiver');const f=D.flats.find(x=>x.no===$('#i_f').value);
- D.transactions.push({id:uid('t'),date:$('#i_d').value,type:'income',amount:a,category:'Donation / Other',desc:$('#i_n').value||'Other income',by:$('#i_b').value.trim(),flat:f?f.no:'',party:f?f.name:'',month:''});$('#i_a').value='';changed()};
-$('#addP').onclick=()=>{if(!$('#p_i').value)return toast('Enter item');D.planned.push({id:uid('p'),item:$('#p_i').value,cost:$('#p_c').value?+$('#p_c').value:null,priority:$('#p_p').value,status:'planned'});$('#p_i').value=$('#p_c').value='';changed()};
-$('#bulkBtn').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(l=>{const p=l.split(',').map(x=>x.trim());const f=D.flats.find(x=>x.no===p[0]);if(f){if(p[1]!==undefined)f.name=p[1];if(p[2])f.mobile=p[2];n++}});$('#bulk').value='';changed();toast(n+' flats updated')};
+async function refreshFromGit(){const t=getTok(),r=repoInfo();if(!t||!r.repo)return;try{const g=await fetch(`https://api.github.com/repos/${r.repo}/contents/data.json?ref=${encodeURIComponent(r.branch)}&t=${Date.now()}`,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(g.ok){const j=await g.json();if(j&&j.transactions){D=j;migrate()}}}catch(e){}}
+
+/* ---------- auth UI ---------- */
+function authUI(){const on=isAdmin(),has=(D.settings.admins||[]).length>0;
+ $('#adLogin').style.display=on?'none':'block';$('#adPanel').style.display=on?'block':'none';
+ $('#lgT').textContent=has?'🔐 Admin login':'🔐 First-time setup – create the owner account';
+ $('#l_namew').style.display=has?'none':'block';$('#l_pw2w').style.display=has?'none':'block';$('#lgBtn').textContent=has?'Login':'Create & enter';
+ $('#lgN').textContent=has?'Only admins can add or edit data. Forgot password? Ask the owner to reset it (or remove the "admins" block from data.json on GitHub to start again).':'Choose an ID, your name and a strong password (8+ characters). You become the owner and can add more admins later.';
+ if(!on)return;
+ $('#who').textContent='🔓 '+meName()+(isOwner()?' (owner)':' (admin)');
+ $('#vaultOk').style.display=getTok()?'block':'none';$('#vaultSetup').style.display=getTok()?'none':'block';$('#tokRep').style.display=getTok()&&isOwner()?'block':'none';
+ $('#usersCard').style.display=isOwner()?'block':'none';
+ const ri=repoInfo();if(!$('#repo').value)$('#repo').value=ri.repo;if(!$('#branch').value||$('#branch').value==='main')$('#branch').value=ri.branch;
+ if($('#n_nm').dataset.u!==me().id){$('#n_nm').value=meName();$('#n_nm').dataset.u=me().id}
+ $('#pend').textContent=getTok()?'⏳ Saving to GitHub…':'⚠ Unsaved changes – connect GitHub below (one time) or press Save now.'}
 $('#lgBtn').onclick=async()=>{const id=$('#l_id').value.trim(),pw=$('#l_pw').value;if(!id||!pw)return toast('Enter ID and password');
- if(!D.settings.admin){if(pw.length<8)return toast('Password must be 8+ characters');if(pw!==$('#l_pw2').value)return toast('Passwords do not match');
-  D.settings.admin=await mkCred(id,pw);pending=true;sessionStorage.setItem('towerAuth','1');$('#l_pw').value=$('#l_pw2').value='';init();toast('Created. Now connect GitHub once (token) in the box below.');return}
- const a=D.settings.admin;if(id===a.id&&await checkPw(pw)){
-  if(D.settings.vault){const t=await unlock(D.settings.vault,pw);if(t){sessionStorage.setItem('towerTok',t);await refreshFromGit()}}
-  sessionStorage.setItem('towerAuth','1');$('#l_pw').value='';init();toast(getTok()?'Logged in – changes will save automatically':'Logged in. Connect GitHub once to enable saving.')}else toast('Wrong ID or password')};
+ if(!(D.settings.admins||[]).length){if(pw.length<8)return toast('Password must be 8+ characters');if(pw!==$('#l_pw2').value)return toast('Passwords do not match');
+  D.settings.admins=[{id,name:$('#l_name').value.trim()||id,role:'owner',...await mkCred(pw),vault:null}];sessionStorage.setItem('towerAuth','1');sessionStorage.setItem('towerUser',id);
+  logAct('Added admin','Owner account created');pending=true;$('#l_pw').value=$('#l_pw2').value='';init();toast('Created. Now connect GitHub once (token) in the box below.');return}
+ const a=adminOf(id);if(a&&await checkPw(a,pw)){
+  if(a.vault){const t=await unlock(a.vault,pw);if(t){sessionStorage.setItem('towerTok',t);await refreshFromGit()}}
+  sessionStorage.setItem('towerAuth','1');sessionStorage.setItem('towerUser',a.id);$('#l_pw').value='';init();toast(getTok()?'Logged in – changes save automatically':'Logged in. Connect GitHub once to enable saving.')}else toast('Wrong ID or password')};
 $('#l_pw').onkeydown=e=>{if(e.key==='Enter')$('#lgBtn').click()};
-$('#logout').onclick=()=>{sessionStorage.removeItem('towerAuth');sessionStorage.removeItem('towerTok');init()};
-$('#chgBtn').onclick=async()=>{const id=$('#n_id').value.trim(),pw=$('#n_pw').value,cp=$('#n_cp').value;if(!await checkPw(cp))return toast('Current password is wrong');if(!id||pw.length<8)return toast('Enter new ID and 8+ character password');
- D.settings.admin=await mkCred(id,pw);if(getTok())D.settings.vault=await lock(getTok(),pw);$('#n_pw').value=$('#n_cp').value='';changed();toast('Changed')};
+$('#logout').onclick=()=>{['towerAuth','towerUser','towerTok'].forEach(k=>sessionStorage.removeItem(k));init()};
 $('#vaultBtn').onclick=async()=>{const tok=$('#tok').value.trim(),pw=$('#vpw').value,repo=$('#repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');
- if(!tok||!repo)return toast('Enter repository and token');if(!await checkPw(pw))return toast('Admin password is wrong');
- D.settings.repo=repo;D.settings.branch=$('#branch').value.trim()||'main';D.settings.vault=await lock(tok,pw);sessionStorage.setItem('towerTok',tok);$('#tok').value=$('#vpw').value='';changed();toast('Connecting…')};
-$('#saveS').onclick=()=>{D.settings.towerName=$('#s_n').value||D.settings.towerName;changed()};
-$('#copyWa').onclick=()=>{$('#wa').select();navigator.clipboard?.writeText($('#wa').value);toast('Copied – paste in WhatsApp')};
-window.delTx=id=>{if(confirm('Delete this entry?')){D.transactions=D.transactions.filter(t=>t.id!==id);changed()}};
-window.delP=id=>{if(confirm('Delete item?')){D.planned=D.planned.filter(t=>t.id!==id);changed()}};
-window.togP=id=>{const p=D.planned.find(x=>x.id===id);p.status=p.status==='bought'?'planned':'bought';changed()};
-$('#dlBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='data.json';a.click()};
+ if(!tok||!repo)return toast('Enter repository and token');if(!await checkPw(me(),pw))return toast('Your admin password is wrong');
+ D.settings.repo=repo;D.settings.branch=$('#branch').value.trim()||'main';me().vault=await lock(tok,pw);sessionStorage.setItem('towerTok',tok);$('#tok').value=$('#vpw').value='';logAct('Connected GitHub','Token locked for '+meName());changed();toast('Connecting…')};
+$('#tokBtn').onclick=()=>openEdit('🔄 Replace GitHub token',[{k:'tok',label:'New token',type:'password'},{k:'pw',label:'Your password',type:'password'}],async v=>{
+ if(!v.tok.trim()||!await checkPw(me(),v.pw)){toast('Enter the token and your correct password');return false}
+ (D.settings.admins).forEach(a=>{if(a.id!==me().id)a.vault=null});me().vault=await lock(v.tok.trim(),v.pw);sessionStorage.setItem('towerTok',v.tok.trim());logAct('Replaced token','GitHub token replaced; other admins need a password reset to save again');toast('Done. Other admins: reset their password in "Admin users".')});
+$('#chgBtn').onclick=async()=>{const a=me(),nm=$('#n_nm').value.trim(),npw=$('#n_pw').value;
+ if(!await checkPw(a,$('#n_cp').value))return toast('Current password is wrong');
+ if(nm&&nm!==a.name){const o=a.name;a.name=nm;logAct('Updated account',`Name changed ${o} → ${nm}`)}
+ if(npw){if(npw.length<8)return toast('New password must be 8+ characters');Object.assign(a,await mkCred(npw));if(getTok())a.vault=await lock(getTok(),npw);logAct('Updated account',meName()+' changed own password')}
+ $('#n_pw').value=$('#n_cp').value='';changed();toast('Account updated')};
+/* admin users (owner) */
+function users(){if(!isOwner())return;$('#ulist').innerHTML=D.settings.admins.map(a=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--bd)"><span><b>${esc(a.name)}</b> <small class="t" style="display:inline">(${esc(a.id)} · ${a.role}${a.vault?' · can save':' · needs reset'})</small></span><span>${a.role!=='owner'?`<button class="x" title="Reset password" onclick="resetU('${esc(a.id)}')">🔑</button><button class="x" onclick="delU('${esc(a.id)}')">🗑</button>`:''}</span></div>`).join('')}
+$('#addU').onclick=async()=>{const id=$('#u_id').value.trim(),nm=$('#u_nm').value.trim()||id,pw=$('#u_pw').value;if(!id||pw.length<8)return toast('Enter ID and a password of 8+ characters');if(adminOf(id))return toast('That ID already exists');
+ D.settings.admins.push({id,name:nm,role:'admin',...await mkCred(pw),vault:getTok()?await lock(getTok(),pw):null});logAct('Added admin',`${nm} (${id}) added as admin`);$('#u_id').value=$('#u_nm').value=$('#u_pw').value='';changed();toast('Admin added. Share the ID and temporary password with them.')};
+window.resetU=id=>openEdit('🔑 Reset password for '+id,[{k:'pw',label:'New temporary password (8+ chars)',type:'password'}],async v=>{const a=adminOf(id);if(v.pw.length<8){toast('8+ characters please');return false}
+ Object.assign(a,await mkCred(v.pw));a.vault=getTok()?await lock(getTok(),v.pw):null;logAct('Reset password',`Password reset for ${a.name} (${a.id})`)});
+window.delU=id=>{const a=adminOf(id);if(confirm(`Remove admin ${a.name}?`)){D.settings.admins=D.settings.admins.filter(x=>x.id!==id);logAct('Removed admin',`${a.name} (${a.id}) removed`);changed();toast('Removed. For safety also replace the GitHub token.')}};
+
+/* ---------- saving ---------- */
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 let saving=false,again=false,tmr;
+const changed=()=>{pending=true;init();autoSave()};
 function autoSave(){if(!getTok())return;clearTimeout(tmr);tmr=setTimeout(()=>push(true),900)}
 $('#pushBtn').onclick=()=>push(false);
 async function push(auto){if(saving){again=true;return}
@@ -327,37 +444,105 @@ async function push(auto){if(saving){again=true;return}
   const g=await fetch(u+'?ref='+encodeURIComponent(branch)+'&t='+Date.now(),{headers:h,cache:'no-store'});
   if(!g.ok)throw new Error('Cannot read data.json: '+await why(g)+(g.status===404?' (check repo name, branch and token access)':g.status===401?' (token wrong, expired or revoked – connect again)':''));
   const sha=(await g.json()).sha;
-  const p=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'Update fund data '+new Date().toISOString().slice(0,16),content:btoa(unescape(encodeURIComponent(JSON.stringify(D,null,2)))),sha,branch})});
+  const p=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'Update fund data '+new Date().toISOString().slice(0,16)+' by '+meName(),content:btoa(unescape(encodeURIComponent(JSON.stringify(D,null,2)))),sha,branch})});
   if(p.ok){pending=again;init();toast('✅ Saved to GitHub – public site updates in about a minute');break}
   if(n===0&&(p.status===409||p.status===422))continue;
   throw new Error('Save failed: '+await why(p)+(p.status===403||p.status===404?' (token needs Contents: Read and write on this repo)':''))}}
  catch(e){toast(e.message)}
  saving=false;if(again){again=false;push(true)}}
+$('#dlBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='data.json';a.click()};
+
+/* ---------- edit dialog ---------- */
 function openEdit(title,fields,onSave){
  $('#ovc').innerHTML=`<h3>${title}</h3>`+fields.map(f=>`<label>${f.label}</label>`+(f.opts?`<select id="ef_${f.k}">${f.opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(f.val??'')?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`:`<input id="ef_${f.k}" type="${f.type||'text'}" value="${esc(f.val??'')}">`)).join('')+
  `<div style="display:flex;gap:10px"><button class="act" id="ef_ok">Save</button><button class="act sec" id="ef_x">Cancel</button></div>`;
  $('#ov2').style.display='block';$('#ef_x').onclick=()=>$('#ov2').style.display='none';
- $('#ef_ok').onclick=()=>{const v={};fields.forEach(f=>v[f.k]=$('#ef_'+f.k).value);if(onSave(v)!==false){$('#ov2').style.display='none';changed()}}}
+ $('#ef_ok').onclick=async()=>{const v={};fields.forEach(f=>v[f.k]=$('#ef_'+f.k).value);const r=await onSave(v);if(r!==false){$('#ov2').style.display='none';changed()}}}
+const TXF=[['date','date'],['type','type'],['amount','amount'],['category','category'],['desc','details'],['by','paid/received by'],['flat','flat'],['party','name / paid to'],['month','month'],['bill','bill link']];
 window.editTx=id=>{const t=D.transactions.find(x=>x.id===id);if(!t)return;
- openEdit('✏️ Edit entry',[
-  {k:'date',label:'Date',type:'date',val:t.date},
-  {k:'type',label:'Type',val:t.type,opts:[['income','Money received'],['expense','Expense'],['opening','Old / opening balance']]},
-  {k:'amount',label:'Amount (₹)',type:'number',val:t.amount},
-  {k:'category',label:'Category',val:t.category},
-  {k:'desc',label:'Details',val:t.desc},
-  {k:'by',label:'Received by / Paid by',val:t.by},
-  {k:'flat',label:'Flat',val:t.flat||'',opts:[['','— none —'],...D.flats.map(f=>[f.no,'Flat '+f.no+(f.name?' – '+f.name:'')])]},
-  {k:'party',label:'Name / Paid to',val:t.party},
-  {k:'month',label:'Contribution month',val:t.month||'',opts:[['','— none —'],...C.ms.map(m=>[m.id,ml(m.id)])]}],
- v=>{if(!(+v.amount>0)||!v.date){toast('Enter date and amount');return false}Object.assign(t,{...v,amount:+v.amount})})};
+ openEdit('✏️ Edit entry',[{k:'date',label:'Date',type:'date',val:t.date},{k:'type',label:'Type',val:t.type,opts:[['income','Money received'],['expense','Expense'],['opening','Old / opening balance']]},
+  {k:'amount',label:'Amount (₹)',type:'number',val:t.amount},{k:'category',label:'Category',val:t.category},{k:'desc',label:'Details',val:t.desc},{k:'by',label:'Received by / Paid by',val:t.by},
+  {k:'flat',label:'Flat',val:t.flat||'',opts:[['','— none —'],...D.flats.map(f=>[f.no,'Flat '+f.no+(f.name?' – '+f.name:'')])]},{k:'party',label:'Name / Paid to',val:t.party},
+  {k:'month',label:'Contribution month',val:t.month||'',opts:[['','— none —'],...C.ms.map(m=>[m.id,ml(m.id)])]},{k:'bill',label:'Bill / photo link',val:t.bill||''}],
+ v=>{if(!(+v.amount>0)||!v.date){toast('Enter date and amount');return false}
+  const ch=TXF.filter(([k])=>String(t[k]??'')!==String(v[k]??'')&&!(k==='amount'&&+t.amount===+v.amount)).map(([k,l])=>`${l}: ${t[k]||'—'} → ${v[k]||'—'}`);
+  if(!ch.length)return;Object.assign(t,{...v,amount:+v.amount});touch(t);logAct('Edited entry',`${txs(t)} | ${ch.join('; ')}`)})};
+window.delTx=id=>{const t=D.transactions.find(x=>x.id===id);if(t&&confirm('Delete this entry?')){D.transactions=D.transactions.filter(x=>x.id!==id);logAct('Deleted entry',txs(t)+(t.createdBy?` (entered by ${t.createdBy})`:''));changed()}};
 window.editP=id=>{const p=D.planned.find(x=>x.id===id);if(!p)return;
  openEdit('✏️ Edit planned item',[{k:'item',label:'Item',val:p.item},{k:'cost',label:'Approx cost (₹, blank = to be confirmed)',type:'number',val:p.cost??''},
   {k:'priority',label:'Priority',val:p.priority,opts:[['High','High'],['Medium','Medium'],['Low','Low']]},{k:'status',label:'Status',val:p.status,opts:[['planned','Planned'],['bought','Done / bought']]}],
- v=>{if(!v.item.trim()){toast('Enter item');return false}Object.assign(p,{item:v.item.trim(),cost:v.cost===''?null:+v.cost,priority:v.priority,status:v.status})})};
+ v=>{if(!v.item.trim()){toast('Enter item');return false}const o={...p};Object.assign(p,{item:v.item.trim(),cost:v.cost===''?null:+v.cost,priority:v.priority,status:v.status});touch(p);
+  logAct('Edited planned item',`${o.item}: cost ${o.cost??'TBC'}→${p.cost??'TBC'}, priority ${o.priority}→${p.priority}, status ${o.status}→${p.status}${o.item!==p.item?', renamed to '+p.item:''}`)})};
+window.delP=id=>{const p=D.planned.find(x=>x.id===id);if(p&&confirm('Delete item?')){D.planned=D.planned.filter(x=>x.id!==id);logAct('Deleted planned item',p.item);changed()}};
+window.togP=id=>{const p=D.planned.find(x=>x.id===id);p.status=p.status==='bought'?'planned':'bought';touch(p);logAct('Edited planned item',`${p.item} marked ${p.status==='bought'?'done':'planned'}`);changed()};
 window.editM=id=>{const m=D.months.find(x=>x.id===id);$('#m_m').value=id;$('#m_r').value=m.rate;$('#m_m').scrollIntoView({behavior:'smooth',block:'center'});toast('Change the rate and press "Add / update month"')};
-window.delM=id=>{const n=D.transactions.filter(t=>t.month===id).length;if(confirm(`Delete ${ml(id)}?`+(n?`\n${n} payment entries are linked to it and will stop counting as contributions.`:''))){D.months=D.months.filter(m=>m.id!==id);changed()}};
-window.delFlat=i=>{const f=D.flats[i];if(confirm(`Remove flat ${f.no}? Its past payments stay in the ledger.`)){D.flats.splice(i,1);changed()}};
-$('#addFlat').onclick=()=>{const no=$('#nf_no').value.trim();if(!no||D.flats.some(f=>f.no===no))return toast('Enter a new flat number');D.flats.push({no,name:$('#nf_nm').value.trim()});D.flats.sort((a,b)=>a.no.localeCompare(b.no,undefined,{numeric:true}));$('#nf_no').value=$('#nf_nm').value='';changed()};
+window.delM=id=>{const n=D.transactions.filter(t=>t.month===id).length;if(confirm(`Delete ${ml(id)}?`+(n?`\n${n} payment entries are linked to it and will stop counting as contributions.`:''))){D.months=D.months.filter(m=>m.id!==id);logAct('Deleted month',ml(id));changed()}};
+window.setFlat=(i,k,val)=>{const f=D.flats[i];val=val.trim();if((f[k]||'')===val)return;const o=f[k]||'';f[k]=val;logAct('Updated flat',k==='mobile'?`Flat ${f.no}: mobile number updated`:`Flat ${f.no}: name ${o||'—'} → ${val||'—'}`);changed()};
+window.delFlat=i=>{const f=D.flats[i];if(confirm(`Remove flat ${f.no}? Its past payments stay in the ledger.`)){D.flats.splice(i,1);logAct('Removed flat','Flat '+f.no);changed()}};
+$('#addFlat').onclick=()=>{const no=$('#nf_no').value.trim();if(!no||D.flats.some(f=>f.no===no))return toast('Enter a new flat number');D.flats.push({no,name:$('#nf_nm').value.trim()});D.flats.sort((a,b)=>a.no.localeCompare(b.no,undefined,{numeric:true}));logAct('Added flat','Flat '+no);$('#nf_no').value=$('#nf_nm').value='';changed()};
+$('#bulkBtn').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(l=>{const p=l.split(',').map(x=>x.trim());const f=D.flats.find(x=>x.no===p[0]);if(f){if(p[1]!==undefined)f.name=p[1];if(p[2])f.mobile=p[2];n++}});$('#bulk').value='';if(n){logAct('Updated flat',`Bulk import: ${n} flats (names / mobiles)`);changed()}toast(n+' flats updated')};
+
+/* ---------- add forms ---------- */
+function chips(){const mid=$('#c_m').value;const m=C.ms.find(x=>x.id===mid);if(!m)return;
+ $('#c_f').innerHTML=D.flats.map(f=>{const done=(C.paid[f.no+'|'+mid]||0)>=rateFor(m,f.no);return`<span class="chip ${done?'paid':''} ${pick.has(f.no)?'sel':''}" data-f="${f.no}">${f.no}${done?' ✓':''}</span>`}).join('')}
+$('#c_f').onclick=e=>{const f=e.target.dataset.f;if(!f)return;pick.has(f)?pick.delete(f):pick.add(f);chips()};
+$('#c_m').onchange=()=>{pick.clear();chips()};
+$('#c_all').onclick=()=>{const m=C.ms.find(x=>x.id===$('#c_m').value);pick=new Set(D.flats.filter(f=>(C.paid[f.no+'|'+m.id]||0)<rateFor(m,f.no)).map(f=>f.no));chips()};
+(function(){const t=new Date().toISOString().slice(0,10);['#c_d','#e_d','#i_d'].forEach(x=>$(x).value=t);$('#m_m').value=t.slice(0,7)})();
+$('#addC').onclick=()=>{const m=C.ms.find(x=>x.id===$('#c_m').value);if(!m||!pick.size||!$('#c_b').value.trim())return toast('Select flats and enter who received');
+ const list=[...pick];list.forEach(no=>{const f=D.flats.find(x=>x.no===no);D.transactions.push(stamp({id:uid('t'),date:$('#c_d').value,type:'income',amount:+$('#c_a').value||rateFor(m,no),category:'Monthly Contribution',desc:ml(m.id)+' contribution',by:$('#c_b').value.trim(),flat:no,party:f.name,month:m.id}))});
+ logAct('Recorded payments',`${ml(m.id)}: ${list.length} flat(s) – ${list.join(', ')} (received by ${$('#c_b').value.trim()})`);pick.clear();changed();toast(list.length+' payment(s) recorded')};
+$('#saveM').onclick=()=>{const id=$('#m_m').value,r=+$('#m_r').value;if(!id||isNaN(r))return toast('Choose month and amount');const m=D.months.find(x=>x.id===id);logAct(m?'Edited month':'Added month',`${ml(id)} rate ${m?'₹'+m.rate+' → ':''}₹${r} per flat`);m?m.rate=r:D.months.push({id,rate:r});changed()};
+$('#saveD').onclick=()=>{D.settings.defaultRate=+$('#s_dr').value||200;logAct('Edited settings','Default monthly rate ₹'+D.settings.defaultRate);changed()};
+$('#m_m').onchange=()=>{const m=D.months.find(x=>x.id===$('#m_m').value);$('#m_r').value=m?m.rate:(D.settings.defaultRate||200)};
+$('#addE').onclick=()=>{const a=+$('#e_a').value;if(!a||!$('#e_c').value||!$('#e_b').value)return toast('Enter category, amount, paid by');
+ const t=stamp({id:uid('t'),date:$('#e_d').value,type:'expense',amount:a,category:$('#e_c').value.trim(),desc:$('#e_n').value,by:$('#e_b').value.trim(),flat:'',party:$('#e_p').value,month:'',bill:$('#e_bill').value.trim()});
+ D.transactions.push(t);logAct('Added entry',txs(t)+` (paid by ${t.by})`);['#e_a','#e_n','#e_p','#e_bill'].forEach(s=>$(s).value='');changed()};
+$('#addI').onclick=()=>{const a=+$('#i_a').value;if(!a||!$('#i_b').value)return toast('Enter amount and receiver');const f=D.flats.find(x=>x.no===$('#i_f').value);
+ const t=stamp({id:uid('t'),date:$('#i_d').value,type:'income',amount:a,category:'Donation / Other',desc:$('#i_n').value||'Other income',by:$('#i_b').value.trim(),flat:f?f.no:'',party:f?f.name:'',month:''});
+ D.transactions.push(t);logAct('Added entry',txs(t)+` (received by ${t.by})`);$('#i_a').value='';changed()};
+$('#addP').onclick=()=>{if(!$('#p_i').value)return toast('Enter item');const p=stamp({id:uid('p'),item:$('#p_i').value,cost:$('#p_c').value?+$('#p_c').value:null,priority:$('#p_p').value,status:'planned'});
+ D.planned.push(p);logAct('Added planned item',`${p.item} – ${p.cost?inr(p.cost):'cost TBC'} (${p.priority})`);$('#p_i').value=$('#p_c').value='';changed()};
+$('#saveS').onclick=()=>{D.settings.towerName=$('#s_n').value.trim()||D.settings.towerName;D.settings.payInfo=$('#s_pay').value.trim();logAct('Edited settings','Tower name / payment details updated');changed()};
+
+/* ---------- WhatsApp ---------- */
+const LG={
+ en:{mem:'Member',upd:'Fund Update',exp:'Expenses',totExp:'Total expenditure',recv:'Received',pend:'Pending',paid:'Paid',cur:'Current balance',short:'Current shortfall',prev:'Previous balance',coll:'Total collected',dues:'Total pending dues',per:'per flat',remH:'Pending contributions',thxH:'Thank you to all members who have paid',thxF:'Your support keeps our tower safe & well-maintained 🙏',plsPay:'Kindly clear your dues at the earliest. 🙏',payL:'💳 Payment details: ',
+  rem:(n,no,d,ms,pay,t)=>`Dear ${n} (Flat ${no}),\n🙏 A gentle reminder from *${t}*.\nYour contribution of *${d}* is pending for ${ms}.\n${pay}Kindly pay at the earliest. Thank you! 🙏`,
+  thx:(n,no,a,ms,t)=>`Dear ${n} (Flat ${no}),\n✅ Thank you! We have received your contribution of *${a}* for ${ms}.\nYour support keeps *${t}* safe and well-maintained. 🙏`,
+  rc:(t,no,n,a,what,date,by)=>`🧾 *Receipt – ${t}*\nFlat ${no}${n?' ('+n+')':''}\nReceived: *${a}* – ${what}\nDate: ${date}\nReceived by: ${by}\nThank you 🙏`},
+ hi:{mem:'सदस्य',upd:'फंड अपडेट',exp:'खर्च',totExp:'कुल खर्च',recv:'प्राप्त',pend:'बकाया',paid:'जमा',cur:'वर्तमान शेष',short:'वर्तमान कमी',prev:'पिछला शेष',coll:'कुल संग्रह',dues:'कुल बकाया',per:'प्रति फ्लैट',remH:'बकाया योगदान',thxH:'योगदान जमा करने वाले सभी सदस्यों का धन्यवाद',thxF:'आपके सहयोग से हमारा टावर सुरक्षित और सुव्यवस्थित रहता है 🙏',plsPay:'कृपया अपना बकाया जल्द जमा करें। 🙏',payL:'💳 भुगतान विवरण: ',
+  rem:(n,no,d,ms,pay,t)=>`प्रिय ${n} (फ्लैट ${no}),\n🙏 *${t}* की ओर से विनम्र अनुरोध।\n${ms} का आपका योगदान *${d}* बकाया है।\n${pay}कृपया जल्द से जल्द जमा करें। धन्यवाद! 🙏`,
+  thx:(n,no,a,ms,t)=>`प्रिय ${n} (फ्लैट ${no}),\n✅ धन्यवाद! ${ms} के लिए आपका *${a}* योगदान प्राप्त हो गया है।\nआपके सहयोग से *${t}* सुरक्षित और सुव्यवस्थित रहता है। 🙏`,
+  rc:(t,no,n,a,what,date,by)=>`🧾 *रसीद – ${t}*\nफ्लैट ${no}${n?' ('+n+')':''}\nप्राप्त: *${a}* – ${what}\nदिनांक: ${date}\nप्राप्तकर्ता: ${by}\nधन्यवाद 🙏`}};
+const lg=()=>LG[WA.lang],ML=id=>mlx(id,WA.lang);
+const payTxt=()=>D.settings.payInfo?lg().payL+D.settings.payInfo+'\n':'';
+const phone=f=>{let p=(f.mobile||'').replace(/\D/g,'');if(p.length===10)p='91'+p;return p.length>=11?p:''};
+const wscope=()=>$('#wa_m').value||'all';
+function msList(no,sc,kind){const ms=sc==='all'?C.ms:C.ms.filter(m=>m.id===sc);return ms.filter(m=>{const r=rateFor(m,no),p=C.paid[no+'|'+m.id]||0;return kind==='due'?r-p>0:p>0}).map(m=>ML(m.id)).join(', ')||ML((ms[0]||{id:'2026-01'}).id)}
+function groupMsg(){const L=lg(),t=D.settings.towerName,sc=wscope(),ms=sc==='all'?C.ms:C.ms.filter(m=>m.id===sc),o=[];
+ if(WA.kind==='full'){o.push(`*${t} – ${L.upd}*`,'',`*${L.exp}*`);Object.entries(C.cats).forEach(([k,v])=>o.push(`• ${k}: ${inr(v)}`));o.push(`*${L.totExp}: ${inr(C.exp)}*`,'');
+  ms.forEach(m=>o.push(`*${ML(m.id)} (₹${m.rate} ${L.per})*`,`${L.recv} ${inr(m.col)} • ${L.pend} ${inr(m.pendAmt)}`,`✅ ${L.paid} (${m.okL.length}): ${m.okL.join(', ')||'-'}`,`🔴 ${L.pend} (${m.noL.length+m.ptL.length}): ${[...m.noL,...m.ptL].join(', ')||'-'}`,''));
+  o.push(`${L.prev}: ${inr(C.open)}`,`${L.coll}: ${inr(C.inc)}`,`*${C.bal<0?L.short:L.cur}: ${inr(Math.abs(C.bal))}*`,`${L.dues}: ${inr(C.pendTot)}`);if(payTxt())o.push('',payTxt().trim())}
+ else if(WA.kind==='pend'){o.push(`*${t} – ${L.remH}* 🙏`,'');let tot=0;ms.forEach(m=>{tot+=m.pendAmt;const pl=[...m.noL,...m.ptL];o.push(`*${ML(m.id)} (₹${m.rate} ${L.per})*`,`🔴 (${pl.length}): ${pl.join(', ')||'-'}`,'')});o.push(`*${L.dues}: ${inr(tot)}*`,'');if(payTxt())o.push(payTxt().trim());o.push(L.plsPay)}
+ else{o.push(`*${t}* ✅`,L.thxH,'');ms.forEach(m=>o.push(`*${ML(m.id)}*: ${m.okL.join(', ')||'-'}`));o.push('',L.thxF)}
+ return o.join('\n')}
+TB.wa.rows=()=>{const sc=wscope(),L=lg(),t=D.settings.towerName,out=[];
+ D.flats.forEach(f=>{const s=flatStatus(f.no,sc);if(s.st==='na')return;const st=s.st==='ok'?'Paid':'Pending';if(WA.dmode==='pending'&&st!=='Pending'||WA.dmode==='paid'&&st!=='Paid')return;
+  const ph=phone(f),msg=st==='Pending'?L.rem(f.name||L.mem,f.no,inr(s.left),msList(f.no,sc,'due'),payTxt(),t):L.thx(f.name||L.mem,f.no,inr(s.pd),msList(f.no,sc,'paid'),t),amt=st==='Pending'?s.left:s.pd,link=ph?`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`:'';
+  out.push({no:f.no,link,v:{flat:f.no,name:f.name||'',mobile:f.mobile||'',st,amt},html:`<tr><td><b>${f.no}</b></td><td>${esc(f.name)||'<span class="note">—</span>'}</td><td>${esc(f.mobile||'')||'<span class="warn">missing</span>'}</td><td><span class="badge ${st==='Paid'?'income':'expense'}">${st}</span></td><td>${inr(amt)}</td><td>${link?`<a class="wal" href="${link}" target="_blank" rel="noopener" onclick="WA.sent.add('${f.no}');setTimeout(()=>tBody('wa'),300)">💬 ${st==='Paid'?'Thank':'Remind'}</a>${WA.sent.has(f.no)?' ✓':''}`:'<span class="note">add mobile</span>'}</td></tr>`})});return out};
+function waRender(){const cur=$('#wa_m').value;$('#wa_m').innerHTML='<option value="all">All months</option>'+C.ms.map(m=>`<option value="${m.id}">${ml(m.id)}</option>`).join('');$('#wa_m').value=cur&&[...$('#wa_m').options].some(o=>o.value===cur)?cur:'all';
+ if(!WA.dirty)$('#wa_t').value=groupMsg();tBody('wa');const miss=D.flats.filter(f=>!phone(f)).length;$('#wa_note').textContent=`${miss} of ${D.flats.length} flats have no valid mobile number (add them in the Master list below). "Send" opens WhatsApp with the message ready – you just press send. WhatsApp does not allow sending to everyone automatically.`}
+const waRe=()=>{WA.dirty=false;waRender()};
+$('#wa_lang').onclick=e=>{const l=e.target.dataset.l;if(!l)return;WA.lang=l;document.querySelectorAll('#wa_lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));waRe()};
+$('#wa_k').onclick=e=>{const k=e.target.dataset.k;if(!k)return;WA.kind=k;document.querySelectorAll('#wa_k button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));waRe()};
+$('#wa_md').onclick=e=>{const d=e.target.dataset.d;if(!d)return;WA.dmode=d;document.querySelectorAll('#wa_md button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));tBody('wa')};
+$('#wa_m').onchange=waRe;$('#wa_t').oninput=()=>WA.dirty=true;
+$('#wa_copy').onclick=()=>{$('#wa_t').select();navigator.clipboard?.writeText($('#wa_t').value);toast('Copied – paste in WhatsApp')};
+$('#wa_open').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent($('#wa_t').value),'_blank');
+$('#wa_next').onclick=()=>{const r=(TB.wa.fr||[]).find(x=>x.link&&!WA.sent.has(x.no));if(!r)return toast('No more members with a mobile number in this list');WA.sent.add(r.no);window.open(r.link,'_blank');tBody('wa')};
+window.sendReceipt=id=>{const t=D.transactions.find(x=>x.id===id),f=D.flats.find(x=>x.no===t.flat),L=lg();if(!f||!phone(f))return toast(`Add a mobile number for flat ${t.flat} in the Master list first`);
+ const msg=L.rc(D.settings.towerName,f.no,f.name,inr(t.amount),t.month?ML(t.month):t.category,fd(t.date),t.by);window.open(`https://wa.me/${phone(f)}?text=${encodeURIComponent(msg)}`,'_blank')};
 load();
 </script>
 </body>
