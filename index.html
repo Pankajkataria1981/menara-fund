@@ -94,14 +94,17 @@ button.x{background:none;border:0;color:var(--r);cursor:pointer;font-size:16px}
  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>🔓 Admin mode</b><button class="act sec" id="logout" style="width:auto;margin:0;padding:8px 16px">Logout</button></div>
  <div class="pend" id="pend">⚠ Unsaved changes. Press "Save to GitHub".</div>
  <div class="grid two" style="margin-top:0">
-  <div class="card"><h3>GitHub connection</h3>
-   <label>Repository (owner/repo)</label><input id="repo" placeholder="yourname/tower-fund">
+  <div class="card"><h3>🔗 GitHub connection</h3>
+   <div id="vaultOk" class="note" style="display:none;color:var(--g);margin:0 0 8px">✅ Connected. Every change you make is saved automatically – no token needed, just your ID &amp; password.</div>
+   <label>Repository (owner/repo)</label><input id="repo" placeholder="Pankajkataria1981/menara-fund">
    <label>Branch</label><input id="branch" value="main">
-   <label>Access token (fine-grained, this repo only, Contents: read &amp; write)</label><input id="tok" type="password" placeholder="github_pat_...">
-   <button class="act" id="saveCfg">Remember on this device</button>
-   <button class="act" id="pushBtn">💾 Save to GitHub</button>
+   <div id="vaultSetup">
+    <label>Access token (needed only this one time)</label><input id="tok" type="password" placeholder="github_pat_...">
+    <label>Your admin password (used to lock the token)</label><input id="vpw" type="password" autocomplete="current-password">
+    <button class="act" id="vaultBtn">🔒 Connect &amp; lock token</button></div>
+   <button class="act sec" id="pushBtn">💾 Save now</button>
    <button class="act sec" id="dlBtn">⬇ Download data.json</button>
-   <div class="note">Token stays only in this browser. Members have no token, so they can only view.</div></div>
+   <div class="note">The token is stored encrypted with your admin password, so only someone who knows the password can use it. Use a strong password (10+ characters) and a token limited to this one repository.</div></div>
   <div class="card"><h3>✅ Record monthly contributions</h3>
    <label>Month</label><select id="c_m"></select>
    <label>Date</label><input type="date" id="c_d"><label>Received by</label><input id="c_b" placeholder="e.g. Pankaj">
@@ -126,18 +129,20 @@ button.x{background:none;border:0;color:var(--r);cursor:pointer;font-size:16px}
    <label>Item</label><input id="p_i"><label>Approx cost (₹, blank = to be confirmed)</label><input type="number" id="p_c">
    <label>Priority</label><select id="p_p"><option>High</option><option>Medium</option><option>Low</option></select><button class="act" id="addP">Add</button></div>
   <div class="card"><h3>🏢 Tower name</h3><label>Name</label><input id="s_n"><button class="act sec" id="saveS">Apply</button></div>
-  <div class="card"><h3>🔑 Change admin ID / password</h3><label>New ID</label><input id="n_id"><label>New password</label><input id="n_pw" type="password"><button class="act" id="chgBtn">Change</button><div class="note">After changing, press "Save to GitHub" so it applies everywhere.</div></div>
+  <div class="card"><h3>🔑 Change admin ID / password</h3><label>Current password</label><input id="n_cp" type="password"><label>New ID</label><input id="n_id"><label>New password</label><input id="n_pw" type="password"><button class="act" id="chgBtn">Change</button><div class="note">After changing, press "Save to GitHub" so it applies everywhere.</div></div>
   <div class="card"><h3>📋 WhatsApp update</h3><textarea id="wa" rows="10" readonly></textarea><button class="act" id="copyWa">Copy message</button></div>
  </div>
  <div class="card" style="margin-top:14px"><h3>📇 Master list – flat, name, mobile</h3>
   <div class="note" style="margin:0 0 10px">Mobile numbers are shown only here (admin with token), never on the member pages. Note: if your GitHub repo is public, the numbers are still inside data.json and readable by anyone who opens that file – use a private repo or leave mobiles blank if that worries you.</div>
   <div class="sc"><table id="mast"></table></div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input id="nf_no" placeholder="New flat no." style="flex:1;min-width:110px"><input id="nf_nm" placeholder="Owner name" style="flex:2;min-width:140px"><button class="act" id="addFlat" style="width:auto;margin:0">Add flat</button></div>
   <label style="margin-top:14px">Bulk import – one flat per line: <b>flat, name, mobile</b></label>
   <textarea id="bulk" rows="4" placeholder="101, Rakesh Sharma, 9876543210"></textarea>
   <button class="act" id="bulkBtn">Import list</button></div>
  </div>
 </section>
 </main>
+<div id="ov2" style="position:fixed;inset:0;background:#000b;display:none;z-index:20;overflow:auto"><div class="card" id="ovc" style="max-width:480px;margin:24px auto;background:#1b1f45"></div></div>
 <div id="msg"></div>
 <script>
 let D,C,pending=false,charts={},selMonth='all',pick=new Set();
@@ -148,7 +153,7 @@ const ml=id=>new Date(id+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',3500)};
 const rateFor=(m,f)=>m.custom&&m.custom[f]!=null?+m.custom[f]:+m.rate;
-const cfgKey='towerCfg',cfg=()=>{try{return JSON.parse(localStorage.getItem(cfgKey))||{}}catch(e){return{}}},isAdmin=()=>sessionStorage.getItem('towerAuth')==='1';
+const isAdmin=()=>sessionStorage.getItem('towerAuth')==='1',getTok=()=>sessionStorage.getItem('towerTok')||'';
 async function load(){try{D=await (await fetch('data.json?'+Date.now())).json()}catch(e){$('main').innerHTML='<div class="card">Could not load data.json. Open the published GitHub Pages link.</div>';return}init()}
 
 function calc(){
@@ -210,36 +215,44 @@ function init(){
   C.rows.slice().reverse().map(r=>`<tr><td>${fd(r.date)}</td><td><b>${esc(r.category)}</b><br><span style="color:var(--mu)">${esc(r.desc)}</span></td><td><span class="badge ${r.type}">${r.type}</span></td>
   <td>${r.type==='income'?(r.flat?'Flat '+r.flat+(r.party?' ('+esc(r.party)+')':''):'')+(r.month?'<br>'+ml(r.month):'')+'<br>Recd by '+esc(r.by):r.type==='expense'?'Paid by '+esc(r.by)+(r.party?'<br>To '+esc(r.party):''):'With '+esc(r.by)}</td>
   <td class="${r.type==='expense'?'neg':'pos'}"><b>${r.type==='expense'?'−':'+'}${inr(r.amount)}</b></td><td>${inr(r.before)}</td><td><b class="${r.after<0?'neg':''}">${inr(r.after)}</b></td>
-  <td>${isAdmin()?`<button class="x" onclick="delTx('${r.id}')">🗑</button>`:''}</td></tr>`).join('');
+  <td>${isAdmin()?`<button class="x" onclick="editTx('${r.id}')">✏️</button><button class="x" onclick="delTx('${r.id}')">🗑</button>`:''}</td></tr>`).join('');
  // planned
  const need=Math.max(0,C.short+C.pk-C.pendTot),per=Math.ceil(need/N/10)*10;
  $('#plk').innerHTML=[['d','Planned (known cost)',inr(C.pk),'warn',C.tbc?C.tbc+' item(s) cost to be confirmed':''],['b','Current shortfall',inr(C.short),'neg',''],['c','Pending contributions',inr(C.pendTot),'warn','if all members pay'],
   ['e','Still needed after dues',inr(need),need?'neg':'pos',`≈ ${inr(per)} extra per flat (${N} flats)`]].map(k=>`<div class="card kpi ${k[0]}"><div class="l">${k[1]}</div><div class="v ${k[3]}">${k[2]}</div><div class="s">${k[4]}</div></div>`).join('');
  $('#plt').innerHTML='<tr><th>Item</th><th>Priority</th><th>Approx cost</th><th>Status</th><th></th></tr>'+D.planned.map(p=>`<tr><td><b>${esc(p.item)}</b></td><td><span class="badge ${p.priority}">${p.priority}</span></td><td>${+p.cost?inr(p.cost):'<span class="warn">To be confirmed</span>'}</td><td>${p.status==='bought'?'✅ Done':'🕒 Planned'}</td>
-  <td>${isAdmin()?`<button class="x" onclick="togP('${p.id}')">✔</button><button class="x" onclick="delP('${p.id}')">🗑</button>`:''}</td></tr>`).join('');
+  <td>${isAdmin()?`<button class="x" onclick="editP('${p.id}')">✏️</button><button class="x" onclick="togP('${p.id}')">✔</button><button class="x" onclick="delP('${p.id}')">🗑</button>`:''}</td></tr>`).join('');
  // admin bits
  $('#cats').innerHTML=[...new Set(D.transactions.map(t=>t.category))].map(c=>`<option>${esc(c)}`).join('');
  const mcur=$('#c_m').value;$('#c_m').innerHTML=C.ms.map(m=>`<option value="${m.id}">${ml(m.id)} (₹${m.rate})</option>`).join('');if(mcur)$('#c_m').value=mcur;else $('#c_m').value=C.ms.at(-1)?.id;
  $('#s_n').value=D.settings.towerName;$('#s_dr').value=D.settings.defaultRate||200;
  if(!$('#m_r').value)$('#m_r').value=D.settings.defaultRate||200;
- $('#mlist').innerHTML='Current: '+C.ms.map(m=>`${ml(m.id)} = ₹${m.rate}`).join(' • ');
+ $('#mlist').innerHTML=C.ms.map(m=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--bd)"><span>${ml(m.id)} = <b>₹${m.rate}</b></span><span><button class="x" onclick="editM('${m.id}')">✏️</button><button class="x" onclick="delM('${m.id}')">🗑</button></span></div>`).join('');
  authUI();master();chips();$('#pend').style.display=pending?'block':'none';$('#wa').value=wa();drawCharts();
 }
 function master(){
  if(!isAdmin())return;
  const dues=f=>{let d=0,mm=[];C.ms.forEach(m=>{const l=rateFor(m,f)-(C.paid[f+'|'+m.id]||0);if(l>0){d+=l;mm.push(ml(m.id).split(' ')[0])}});return[d,mm]};
- $('#mast').innerHTML='<tr><th>Flat</th><th>Name</th><th>Mobile</th><th>Due</th><th></th></tr>'+D.flats.map((f,i)=>{const[d,mm]=dues(f.no);
+ $('#mast').innerHTML='<tr><th>Flat</th><th>Name</th><th>Mobile</th><th>Due</th><th></th><th></th></tr>'+D.flats.map((f,i)=>{const[d,mm]=dues(f.no);
   let ph=(f.mobile||'').replace(/\D/g,'');if(ph.length===10)ph='91'+ph;
   const txt=encodeURIComponent(`Dear ${f.name||'Member'} (Flat ${f.no}), your tower contribution of ${inr(d)} is pending for ${mm.join(', ')}. Please pay at the earliest. Thank you – ${D.settings.towerName}`);
   return`<tr><td><b>${f.no}</b></td><td><input value="${esc(f.name)}" onchange="D.flats[${i}].name=this.value.trim();changed()" style="min-width:140px"></td>
   <td><input value="${esc(f.mobile||'')}" inputmode="tel" onchange="D.flats[${i}].mobile=this.value.trim();changed()" style="min-width:130px"></td>
-  <td class="${d?'neg':'pos'}">${d?inr(d):'✔'}</td><td>${d&&ph?`<a href="https://wa.me/${ph}?text=${txt}" target="_blank" style="color:var(--g);text-decoration:none">💬 Remind</a>`:''}</td></tr>`}).join('')}
+  <td class="${d?'neg':'pos'}">${d?inr(d):'✔'}</td><td>${d&&ph?`<a href="https://wa.me/${ph}?text=${txt}" target="_blank" style="color:var(--g);text-decoration:none">💬 Remind</a>`:''}</td><td><button class="x" onclick="delFlat(${i})">🗑</button></td></tr>`}).join('')}
 async function hsh(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function mkCred(id,pw){const salt=crypto.getRandomValues(new Uint8Array(12)).reduce((a,x)=>a+x.toString(16).padStart(2,'0'),'');return{id,salt,hash:await hsh(pw,salt)}}
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+async function vKey(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:unhex(salt),iterations:300000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function lock(tok,pw){const salt=hex(crypto.getRandomValues(new Uint8Array(16))),iv=crypto.getRandomValues(new Uint8Array(12));return{salt,iv:hex(iv),data:hex(await crypto.subtle.encrypt({name:'AES-GCM',iv},await vKey(pw,salt),new TextEncoder().encode(tok)))}}
+async function unlock(v,pw){try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unhex(v.iv)},await vKey(pw,v.salt),unhex(v.data)))}catch(e){return''}}
+async function checkPw(pw){const a=D.settings.admin;return !!a&&await hsh(pw,a.salt)===a.hash}
+async function refreshFromGit(){const t=getTok(),r=repoInfo();if(!t||!r.repo)return;try{const g=await fetch(`https://api.github.com/repos/${r.repo}/contents/data.json?ref=${encodeURIComponent(r.branch)}&t=${Date.now()}`,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(g.ok){const j=await g.json();if(j&&j.transactions)D=j}}catch(e){}}
 function authUI(){const on=isAdmin(),has=!!D.settings.admin;
  $('#adLogin').style.display=on?'none':'block';$('#adPanel').style.display=on?'block':'none';
  $('#lgT').textContent=has?'🔐 Admin login':'🔐 First-time setup – create admin ID & password';
+ $('#vaultOk').style.display=getTok()?'block':'none';$('#vaultSetup').style.display=getTok()?'none':'block';const ri=repoInfo();if(!$('#repo').value)$('#repo').value=ri.repo;if($('#branch').value==='main'||!$('#branch').value)$('#branch').value=ri.branch;
+ $('#pend').textContent=getTok()?'⏳ Saving to GitHub…':'⚠ Unsaved changes – connect GitHub below (one time) or press Save now.';
  $('#lgBtn').textContent=has?'Login':'Create & enter';$('#l_pw2w').style.display=has?'none':'block';
  $('#lgN').textContent=has?'Members cannot make changes. Forgot password? Remove the "admin" block from data.json on GitHub and set up again.':'Choose an ID and a strong password (8+ characters).'}
 function chips(){const mid=$('#c_m').value;const m=C.ms.find(x=>x.id===mid);if(!m)return;
@@ -267,10 +280,9 @@ function drawCharts(){if(!window.Chart)return;Chart.defaults.color='#a6abd0';Cha
  mk('#c3',{type:'line',data:{labels:C.rows.map(r=>fd(r.date)),datasets:[{label:'Balance',data:C.rows.map(r=>r.after),borderColor:'#a56bff',backgroundColor:'#a56bff33',fill:true,tension:.3,pointRadius:3}]},options:{plugins:{legend:{display:false}}}})}
 $('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===e.target));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));if(t==='ov')drawCharts()};
 $('#fsel').onchange=flatDet;
-(function(){const c=cfg();let repo=c.repo;if(!repo&&location.hostname.endsWith('github.io'))repo=location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1];
- $('#repo').value=repo||'';$('#branch').value=c.branch||'main';$('#tok').value=c.tok||'';const t=new Date().toISOString().slice(0,10);['#c_d','#e_d','#i_d'].forEach(s=>$(s).value=t);$('#m_m').value=t.slice(0,7)})();
-$('#saveCfg').onclick=()=>{localStorage.setItem(cfgKey,JSON.stringify({repo:$('#repo').value.trim(),branch:$('#branch').value.trim()||'main',tok:$('#tok').value.trim()}));toast('Saved on this device');init()};
-const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5),changed=()=>{pending=true;init()};
+(function(){const t=new Date().toISOString().slice(0,10);['#c_d','#e_d','#i_d'].forEach(x=>$(x).value=t);$('#m_m').value=t.slice(0,7)})();
+function repoInfo(){let repo=D.settings.repo||'';if(!repo&&location.hostname.endsWith('github.io'))repo=location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1];return{repo,branch:D.settings.branch||'main'}}
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5),changed=()=>{pending=true;init();autoSave()};
 $('#addC').onclick=()=>{const m=C.ms.find(x=>x.id===$('#c_m').value);if(!m||!pick.size||!$('#c_b').value.trim())return toast('Select flats and enter who received');
  pick.forEach(no=>{const f=D.flats.find(x=>x.no===no);D.transactions.push({id:uid('t'),date:$('#c_d').value,type:'income',amount:+$('#c_a').value||rateFor(m,no),category:'Monthly Contribution',desc:ml(m.id)+' contribution',by:$('#c_b').value.trim(),flat:no,party:f.name,month:m.id})});
  const n=pick.size;pick.clear();changed();toast(n+' payment(s) added – press Save to GitHub')};
@@ -285,30 +297,67 @@ $('#addP').onclick=()=>{if(!$('#p_i').value)return toast('Enter item');D.planned
 $('#bulkBtn').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(l=>{const p=l.split(',').map(x=>x.trim());const f=D.flats.find(x=>x.no===p[0]);if(f){if(p[1]!==undefined)f.name=p[1];if(p[2])f.mobile=p[2];n++}});$('#bulk').value='';changed();toast(n+' flats updated')};
 $('#lgBtn').onclick=async()=>{const id=$('#l_id').value.trim(),pw=$('#l_pw').value;if(!id||!pw)return toast('Enter ID and password');
  if(!D.settings.admin){if(pw.length<8)return toast('Password must be 8+ characters');if(pw!==$('#l_pw2').value)return toast('Passwords do not match');
-  D.settings.admin=await mkCred(id,pw);pending=true;sessionStorage.setItem('towerAuth','1');$('#l_pw').value=$('#l_pw2').value='';init();toast('Created. Now add your token and press Save to GitHub.');return}
- const a=D.settings.admin;if(id===a.id&&await hsh(pw,a.salt)===a.hash){sessionStorage.setItem('towerAuth','1');$('#l_pw').value='';init()}else toast('Wrong ID or password')};
+  D.settings.admin=await mkCred(id,pw);pending=true;sessionStorage.setItem('towerAuth','1');$('#l_pw').value=$('#l_pw2').value='';init();toast('Created. Now connect GitHub once (token) in the box below.');return}
+ const a=D.settings.admin;if(id===a.id&&await checkPw(pw)){
+  if(D.settings.vault){const t=await unlock(D.settings.vault,pw);if(t){sessionStorage.setItem('towerTok',t);await refreshFromGit()}}
+  sessionStorage.setItem('towerAuth','1');$('#l_pw').value='';init();toast(getTok()?'Logged in – changes will save automatically':'Logged in. Connect GitHub once to enable saving.')}else toast('Wrong ID or password')};
 $('#l_pw').onkeydown=e=>{if(e.key==='Enter')$('#lgBtn').click()};
-$('#logout').onclick=()=>{sessionStorage.removeItem('towerAuth');init()};
-$('#chgBtn').onclick=async()=>{const id=$('#n_id').value.trim(),pw=$('#n_pw').value;if(!id||pw.length<8)return toast('Enter new ID and 8+ character password');D.settings.admin=await mkCred(id,pw);$('#n_pw').value='';changed();toast('Changed – press Save to GitHub')};
+$('#logout').onclick=()=>{sessionStorage.removeItem('towerAuth');sessionStorage.removeItem('towerTok');init()};
+$('#chgBtn').onclick=async()=>{const id=$('#n_id').value.trim(),pw=$('#n_pw').value,cp=$('#n_cp').value;if(!await checkPw(cp))return toast('Current password is wrong');if(!id||pw.length<8)return toast('Enter new ID and 8+ character password');
+ D.settings.admin=await mkCred(id,pw);if(getTok())D.settings.vault=await lock(getTok(),pw);$('#n_pw').value=$('#n_cp').value='';changed();toast('Changed')};
+$('#vaultBtn').onclick=async()=>{const tok=$('#tok').value.trim(),pw=$('#vpw').value,repo=$('#repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');
+ if(!tok||!repo)return toast('Enter repository and token');if(!await checkPw(pw))return toast('Admin password is wrong');
+ D.settings.repo=repo;D.settings.branch=$('#branch').value.trim()||'main';D.settings.vault=await lock(tok,pw);sessionStorage.setItem('towerTok',tok);$('#tok').value=$('#vpw').value='';changed();toast('Connecting…')};
 $('#saveS').onclick=()=>{D.settings.towerName=$('#s_n').value||D.settings.towerName;changed()};
 $('#copyWa').onclick=()=>{$('#wa').select();navigator.clipboard?.writeText($('#wa').value);toast('Copied – paste in WhatsApp')};
 window.delTx=id=>{if(confirm('Delete this entry?')){D.transactions=D.transactions.filter(t=>t.id!==id);changed()}};
 window.delP=id=>{if(confirm('Delete item?')){D.planned=D.planned.filter(t=>t.id!==id);changed()}};
 window.togP=id=>{const p=D.planned.find(x=>x.id===id);p.status=p.status==='bought'?'planned':'bought';changed()};
 $('#dlBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='data.json';a.click()};
-$('#pushBtn').onclick=async()=>{const c={repo:$('#repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),branch:$('#branch').value.trim()||'main',tok:$('#tok').value.trim()};
- if(!c.repo||!c.tok)return toast('Enter repository and token first');
- const u=`https://api.github.com/repos/${c.repo}/contents/data.json`,h={Authorization:'Bearer '+c.tok,Accept:'application/vnd.github+json'};
+let saving=false,again=false,tmr;
+function autoSave(){if(!getTok())return;clearTimeout(tmr);tmr=setTimeout(()=>push(true),900)}
+$('#pushBtn').onclick=()=>push(false);
+async function push(auto){if(saving){again=true;return}
+ const ri=repoInfo(),repo=($('#repo').value.trim()||ri.repo).replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),branch=$('#branch').value.trim()||ri.branch,tok=getTok()||$('#tok').value.trim();
+ if(!repo||!tok)return toast('Connect GitHub first (repository + token)');
+ const u=`https://api.github.com/repos/${repo}/contents/data.json`,h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
  const why=async r=>{let m='';try{m=(await r.json()).message||''}catch(e){}return `${r.status}${m?' – '+m:''}`};
+ saving=true;
  try{for(let n=0;n<2;n++){
-  const g=await fetch(u+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:h,cache:'no-store'});
-  if(!g.ok)throw new Error('Cannot read data.json: '+await why(g)+(g.status===404?' (check repo name "owner/repo", branch, and token access to this repo)':g.status===401?' (token is wrong, expired or revoked)':''));
+  const g=await fetch(u+'?ref='+encodeURIComponent(branch)+'&t='+Date.now(),{headers:h,cache:'no-store'});
+  if(!g.ok)throw new Error('Cannot read data.json: '+await why(g)+(g.status===404?' (check repo name, branch and token access)':g.status===401?' (token wrong, expired or revoked – connect again)':''));
   const sha=(await g.json()).sha;
-  const p=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'Update fund data '+new Date().toISOString().slice(0,16),content:btoa(unescape(encodeURIComponent(JSON.stringify(D,null,2)))),sha,branch:c.branch})});
-  if(p.ok){localStorage.setItem(cfgKey,JSON.stringify(c));pending=false;init();return toast('✅ Saved! Site updates in ~1 minute.')}
+  const p=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'Update fund data '+new Date().toISOString().slice(0,16),content:btoa(unescape(encodeURIComponent(JSON.stringify(D,null,2)))),sha,branch})});
+  if(p.ok){pending=again;init();toast('✅ Saved to GitHub – public site updates in about a minute');break}
   if(n===0&&(p.status===409||p.status===422))continue;
   throw new Error('Save failed: '+await why(p)+(p.status===403||p.status===404?' (token needs Contents: Read and write on this repo)':''))}}
- catch(e){toast(e.message)}};
+ catch(e){toast(e.message)}
+ saving=false;if(again){again=false;push(true)}}
+function openEdit(title,fields,onSave){
+ $('#ovc').innerHTML=`<h3>${title}</h3>`+fields.map(f=>`<label>${f.label}</label>`+(f.opts?`<select id="ef_${f.k}">${f.opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(f.val??'')?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`:`<input id="ef_${f.k}" type="${f.type||'text'}" value="${esc(f.val??'')}">`)).join('')+
+ `<div style="display:flex;gap:10px"><button class="act" id="ef_ok">Save</button><button class="act sec" id="ef_x">Cancel</button></div>`;
+ $('#ov2').style.display='block';$('#ef_x').onclick=()=>$('#ov2').style.display='none';
+ $('#ef_ok').onclick=()=>{const v={};fields.forEach(f=>v[f.k]=$('#ef_'+f.k).value);if(onSave(v)!==false){$('#ov2').style.display='none';changed()}}}
+window.editTx=id=>{const t=D.transactions.find(x=>x.id===id);if(!t)return;
+ openEdit('✏️ Edit entry',[
+  {k:'date',label:'Date',type:'date',val:t.date},
+  {k:'type',label:'Type',val:t.type,opts:[['income','Money received'],['expense','Expense'],['opening','Old / opening balance']]},
+  {k:'amount',label:'Amount (₹)',type:'number',val:t.amount},
+  {k:'category',label:'Category',val:t.category},
+  {k:'desc',label:'Details',val:t.desc},
+  {k:'by',label:'Received by / Paid by',val:t.by},
+  {k:'flat',label:'Flat',val:t.flat||'',opts:[['','— none —'],...D.flats.map(f=>[f.no,'Flat '+f.no+(f.name?' – '+f.name:'')])]},
+  {k:'party',label:'Name / Paid to',val:t.party},
+  {k:'month',label:'Contribution month',val:t.month||'',opts:[['','— none —'],...C.ms.map(m=>[m.id,ml(m.id)])]}],
+ v=>{if(!(+v.amount>0)||!v.date){toast('Enter date and amount');return false}Object.assign(t,{...v,amount:+v.amount})})};
+window.editP=id=>{const p=D.planned.find(x=>x.id===id);if(!p)return;
+ openEdit('✏️ Edit planned item',[{k:'item',label:'Item',val:p.item},{k:'cost',label:'Approx cost (₹, blank = to be confirmed)',type:'number',val:p.cost??''},
+  {k:'priority',label:'Priority',val:p.priority,opts:[['High','High'],['Medium','Medium'],['Low','Low']]},{k:'status',label:'Status',val:p.status,opts:[['planned','Planned'],['bought','Done / bought']]}],
+ v=>{if(!v.item.trim()){toast('Enter item');return false}Object.assign(p,{item:v.item.trim(),cost:v.cost===''?null:+v.cost,priority:v.priority,status:v.status})})};
+window.editM=id=>{const m=D.months.find(x=>x.id===id);$('#m_m').value=id;$('#m_r').value=m.rate;$('#m_m').scrollIntoView({behavior:'smooth',block:'center'});toast('Change the rate and press "Add / update month"')};
+window.delM=id=>{const n=D.transactions.filter(t=>t.month===id).length;if(confirm(`Delete ${ml(id)}?`+(n?`\n${n} payment entries are linked to it and will stop counting as contributions.`:''))){D.months=D.months.filter(m=>m.id!==id);changed()}};
+window.delFlat=i=>{const f=D.flats[i];if(confirm(`Remove flat ${f.no}? Its past payments stay in the ledger.`)){D.flats.splice(i,1);changed()}};
+$('#addFlat').onclick=()=>{const no=$('#nf_no').value.trim();if(!no||D.flats.some(f=>f.no===no))return toast('Enter a new flat number');D.flats.push({no,name:$('#nf_nm').value.trim()});D.flats.sort((a,b)=>a.no.localeCompare(b.no,undefined,{numeric:true}));$('#nf_no').value=$('#nf_nm').value='';changed()};
 load();
 </script>
 </body>
