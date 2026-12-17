@@ -42,7 +42,7 @@
     },
     {
       "no": "202",
-      "name": "Nitin"
+      "name": "Nitin ji"
     },
     {
       "no": "203",
@@ -50,7 +50,7 @@
     },
     {
       "no": "204",
-      "name": "Arun"
+      "name": "Arun ji"
     },
     {
       "no": "301",
@@ -176,7 +176,7 @@
       "amount": 6000,
       "category": "Old Balance",
       "desc": "Previous balance with Arun Ji",
-      "by": "Arun"
+      "by": "Arun ji"
     },
     {
       "id": "t2",
@@ -224,7 +224,7 @@
       "amount": 4000,
       "category": "Diwali Lighting",
       "desc": "Light installation & removal charges",
-      "by": "Nitin"
+      "by": "Nitin ji"
     },
     {
       "id": "t6",
@@ -236,7 +236,7 @@
       "amount": 1860,
       "category": "Diwali Gifts",
       "desc": "Diwali gifts - security & housekeeping",
-      "by": "Arun"
+      "by": "Arun ji"
     },
     {
       "id": "t7",
@@ -248,7 +248,7 @@
       "amount": 3300,
       "category": "Diwali Gifts",
       "desc": "Cash gifts on behalf of all members (Rs 1,100 x 3)",
-      "by": "Arun"
+      "by": "Arun ji"
     },
     {
       "id": "t8",
@@ -607,7 +607,7 @@
       "desc": "December 2026 contribution",
       "by": "Pankaj",
       "flat": "204",
-      "party": "Arun",
+      "party": "Arun ji",
       "month": "2026-12"
     },
     {
@@ -727,7 +727,7 @@
       "desc": "December 2026 contribution",
       "by": "Pankaj",
       "flat": "202",
-      "party": "Nitin",
+      "party": "Nitin ji",
       "month": "2026-12"
     },
     {
