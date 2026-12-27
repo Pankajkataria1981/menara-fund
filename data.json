@@ -970,6 +970,20 @@
       "month": "2026-12",
       "createdBy": "pankajkatariaaarav@gmail.com",
       "createdAt": "2026-12-27T16:34:36.002Z"
+    },
+    {
+      "id": "tmy64r2tc2p6",
+      "date": "2026-12-27",
+      "type": "income",
+      "amount": 400,
+      "category": "Monthly Contribution",
+      "desc": "November 2026 contribution",
+      "by": "Pankaj",
+      "flat": "502",
+      "party": "",
+      "month": "2026-11",
+      "createdBy": "pankajkatariaaarav@gmail.com",
+      "createdAt": "2026-12-27T17:36:28.417Z"
     }
   ],
   "planned": [
@@ -1047,6 +1061,12 @@
       "user": "pankajkatariaaarav@gmail.com",
       "action": "Recorded payments",
       "text": "December 2026: 1 flat(s) — 604 (received by Pankaj)"
+    },
+    {
+      "at": "2026-12-27T17:36:28.417Z",
+      "user": "pankajkatariaaarav@gmail.com",
+      "action": "Recorded payments",
+      "text": "November 2026: 1 flat(s) — 502 (received by Pankaj)"
     }
   ]
 }
