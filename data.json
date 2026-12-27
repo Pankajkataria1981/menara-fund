@@ -872,6 +872,20 @@
       "flat": "902",
       "party": "",
       "month": "2026-11"
+    },
+    {
+      "id": "tmy626g1aa6u",
+      "date": "2026-12-21",
+      "type": "income",
+      "amount": 200,
+      "category": "Monthly Contribution",
+      "desc": "December 2026 contribution",
+      "by": "Pankaj",
+      "flat": "102",
+      "party": "",
+      "month": "2026-12",
+      "createdBy": "pankajkatariaaarav@gmail.com",
+      "createdAt": "2026-12-27T16:24:26.543Z"
     }
   ],
   "planned": [
@@ -919,6 +933,12 @@
       "user": "pankajkatariaaarav@gmail.com",
       "action": "Connected GitHub",
       "text": "Token locked for pankajkatariaaarav@gmail.com"
+    },
+    {
+      "at": "2026-12-27T16:24:26.543Z",
+      "user": "pankajkatariaaarav@gmail.com",
+      "action": "Recorded payments",
+      "text": "December 2026: 1 flat(s) — 102 (received by Pankaj)"
     }
   ]
 }
